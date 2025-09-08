@@ -21,7 +21,7 @@ The application uses a **multi-page static website architecture** with vanilla H
 ### Styling and Design System
 The platform implements a **consistent design system** using CSS custom properties (CSS variables) for color management and typography. The design uses:
 
-- **Google Fonts integration** for Poppins and Inter font families
+- **Google Fonts integration** for Open Sans and Inter font families
 - **CSS custom properties** for consistent theming with a green-based color palette
 - **Responsive design patterns** with mobile-first approach
 - **Component-based CSS** for reusable interface elements
@@ -39,7 +39,7 @@ This approach provides a lightweight development environment without the overhea
 ## External Dependencies
 
 ### Third-party Services
-- **Google Fonts API** - Typography services for Poppins and Inter font families
+- **Google Fonts API** - Typography services for Open Sans and Inter font families
 - **Google Fonts preconnect** - Performance optimization for font loading
 
 ### Technology Stack
