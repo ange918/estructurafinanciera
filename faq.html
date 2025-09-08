@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FAQ ESTRUCTURA FINANCIERA - Questions fréquentes sur nos crédits en ligne, sécurité et démarches.">
+    <title>FAQ - Questions fréquentes - ESTRUCTURA FINANCIERA</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --green: #0BA360;
+            --green-dark: #08784A;
+            --ink: #111827;
+            --muted: #6B7280;
+            --line: #E5E7EB;
+            --bg: #F7FAFC;
+            --white: #FFFFFF;
+            --warning: #EAB308;
+            --danger: #DC2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--green);
+            text-decoration: none;
+        }
+
+        .nav {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav a:hover {
+            color: var(--green);
+        }
+
+        .cta-button {
+            background: var(--green);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background: var(--green-dark);
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .burger span {
+            width: 25px;
+            height: 3px;
+            background: var(--ink);
+            transition: 0.3s;
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--white);
+            z-index: 2000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .mobile-nav.active {
+            display: flex;
+        }
+
+        .close-mobile {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--ink);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 3rem 0;
+        }
+
+        .faq-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .faq-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 1rem;
+        }
+
+        .faq-header p {
+            font-size: 1.2rem;
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* FAQ Grid */
+        .faq-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .faq-main {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .faq-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* FAQ Categories */
+        .faq-categories {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 2rem;
+        }
+
+        .faq-categories h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--ink);
+        }
+
+        .category-link {
+            display: block;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--muted);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .category-link:hover, .category-link.active {
+            background: rgba(11, 163, 96, 0.1);
+            color: var(--green);
+            border-left-color: var(--green);
+        }
+
+        /* FAQ Items */
+        .faq-section {
+            padding: 2rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .faq-section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--green);
+            margin-bottom: 1.5rem;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--line);
+            padding: 1.5rem 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.3s;
+            user-select: none;
+        }
+
+        .faq-question:hover {
+            color: var(--green);
+        }
+
+        .faq-question.active {
+            color: var(--green);
+        }
+
+        .faq-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+            color: var(--green);
+        }
+
+        .faq-icon.rotated {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            margin-top: 1rem;
+            color: var(--muted);
+            line-height: 1.8;
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Security Section */
+        .security-section {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 2rem;
+        }
+
+        .security-section h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--green);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .security-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .security-item:last-child {
+            border-bottom: none;
+        }
+
+        .security-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(11, 163, 96, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--green);
+            font-size: 1.2rem;
+        }
+
+        .security-text {
+            flex: 1;
+        }
+
+        .security-text h4 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .security-text p {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 2rem;
+        }
+
+        .contact-section h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--green);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg);
+            border-radius: 8px;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .contact-details h4 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-details a {
+            color: var(--green);
+            text-decoration: none;
+        }
+
+        .contact-details a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--ink);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: var(--muted);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav, .header .cta-button {
+                display: none;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .faq-container {
+                grid-template-columns: 1fr;
+            }
+
+            .faq-header h1 {
+                font-size: 2rem;
+            }
+
+            .main-content {
+                padding: 2rem 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .faq-section, .security-section, .contact-section, .faq-categories {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo" aria-label="Retour à l'accueil">ESTRUCTURA FINANCIERA</a>
+                
+                <nav>
+                    <ul class="nav">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="simulateur.html">Simulateur</a></li>
+                        <li><a href="demande.html">Faire une demande</a></li>
+                        <li><a href="faq.html" aria-current="page">FAQ</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <a href="simulateur.html" class="cta-button" aria-label="Simuler mon prêt">Simuler mon prêt</a>
+                
+                <div class="burger" aria-label="Menu mobile">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="close-mobile" aria-label="Fermer le menu">&times;</div>
+        <a href="index.html">Accueil</a>
+        <a href="simulateur.html">Simulateur</a>
+        <a href="demande.html">Faire une demande</a>
+        <a href="faq.html">FAQ</a>
+        <a href="index.html#contact">Contact</a>
+    </div>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- FAQ Header -->
+            <div class="faq-header">
+                <h1>Questions fréquentes</h1>
+                <p>Trouvez les réponses à vos questions sur nos services de crédit en ligne, la sécurité et nos démarches.</p>
+            </div>
+
+            <!-- FAQ Container -->
+            <div class="faq-container">
+                <!-- FAQ Main Content -->
+                <div class="faq-main">
+                    <!-- Section Générale -->
+                    <div class="faq-section" id="generale">
+                        <h2 class="section-title">Questions générales</h2>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                                <span>Qui peut demander un prêt ?</span>
+                                <span class="faq-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Pour être éligible à un crédit chez ESTRUCTURA FINANCIERA, vous devez :</p>
+                                <ul style="margin: 1rem 0; padding-left: 1.5rem; color: var(--muted);">
+                                    <li>Être majeur(e) et résider en France métropolitaine</li>
+                                    <li>Disposer de revenus réguliers et justifiables</li>
+                                    <li>Ne pas être inscrit(e) au FICP (Fichier des Incidents de remboursement des Crédits aux Particuliers)</li>
+                                    <li>Avoir une capacité de remboursement suffisante</li>
+                                </ul>
+                                <p>Nos équipes étudient chaque dossier individuellement pour vous proposer la meilleure solution adaptée à votre situation.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                                <span>Quels documents sont requis pour ma demande ?</span>
+                                <span class="faq-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Pour constituer votre dossier de demande de crédit, nous avons besoin des pièces suivantes :</p>
+                                <ul style="margin: 1rem 0; padding-left: 1.5rem; color: var(--muted);">
+                                    <li><strong>Pièce d'identité :</strong> Carte d'identité ou passeport en cours de validité</li>
+                                    <li><strong>Justificatifs de revenus :</strong> 3 derniers bulletins de salaire ou avis d'imposition</li>
+                                    <li><strong>RIB :</strong> Relevé d'identité bancaire de votre compte principal</li>
+                                    <li><strong>Justificatifs de charges :</strong> Quittances de loyer ou échéancier de crédit immobilier</li>
+                                </ul>
+                                <p>Des pièces complémentaires peuvent être demandées selon votre situation professionnelle (travailleurs indépendants, professions libérales, etc.).</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                                <span>Combien de temps prend l'étude de mon dossier ?</span>
+                                <span class="faq-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Notre processus d'étude est optimisé pour vous donner une réponse rapidement :</p>
+                                <ul style="margin: 1rem 0; padding-left: 1.5rem; color: var(--muted);">
+                                    <li><strong>Réponse de principe :</strong> Immédiate après simulation</li>
+                                    <li><strong>Étude complète :</strong> 24 à 48h après réception du dossier complet</li>
+                                    <li><strong>Déblocage des fonds :</strong> 48 à 72h après signature électronique</li>
+                                </ul>
+                                <p>Ces délais peuvent varier selon la complexité de votre dossier et la période de l'année.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                                <span>Puis-je modifier ma demande après l'avoir envoyée ?</span>
+                                <span class="faq-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Il est possible de modifier certains éléments de votre demande tant que votre dossier n'a pas été validé définitivement. Contactez-nous rapidement au <a href="tel:+33123456789" style="color: var(--green);">01 23 45 67 89</a> avec votre numéro de dossier.</p>
+                                <p>Les modifications possibles concernent généralement :</p>
+                                <ul style="margin: 1rem 0; padding-left: 1.5rem; color: var(--muted);">
+                                    <li>Le montant demandé (dans les limites de votre capacité d'emprunt)</li>
+                                    <li>La durée de remboursement</li>
+                                    <li>L'ajout ou la suppression de l'assurance emprunteur</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section TAEG et Coûts -->
+                    <div class="faq-section" id="taeg">
+                        <h2 class="section-title">TAEG et coûts</h2>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                                <span>Qu'est-ce que le TAEG et comment est-il calculé ?</span>
+                                <span class="faq-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Le <strong>TAEG (Taux Annuel Effectif Global)</strong> représente le coût total de votre crédit. Il inclut :</p>
+                                <ul style="margin: 1rem 0; padding-left: 1.5rem; color: var(--muted);">
+                                    <li>Le taux d'intérêt nominal</li>
+                                    <li>Les frais de dossier</li>
+                                    <li>Le coût de l'assurance emprunteur (si souscrite)</li>
+                                    <li>Tous les autres frais obligatoires</li>
+                                </ul>
+                                <p>Le TAEG vous permet de comparer facilement différentes offres de crédit. Plus il est bas, moins votre crédit vous coûte cher.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                                <span>Y a-t-il des frais cachés ?</span>
+                                <span class="faq-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p><strong>Non, aucun frais caché.</strong> Nous nous engageons sur une transparence totale :</p>
+                                <ul style="margin: 1rem 0; padding-left: 1.5rem; color: var(--muted);">
+                                    <li>Tous les frais sont inclus dans le TAEG affiché</li>
+                                    <li>Aucun frais n'est demandé avant l'obtention du crédit</li>
+                                    <li>Le coût total du crédit est clairement indiqué dans votre simulation</li>
+                                    <li>Votre contrat détaille tous les frais ligne par ligne</li>
+                                </ul>
+                                <p>Conformément à la loi, aucun versement ne peut être exigé avant l'obtention d'un prêt d'argent.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                                <span>Puis-je rembourser par anticipation ?</span>
+                                <span class="faq-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Oui, vous pouvez rembourser votre crédit par anticipation à tout moment :</p>
+                                <ul style="margin: 1rem 0; padding-left: 1.5rem; color: var(--muted);">
+                                    <li><strong>Remboursement total :</strong> Vous pouvez solder entièrement votre crédit</li>
+                                    <li><strong>Remboursement partiel :</strong> Vous pouvez effectuer des versements exceptionnels</li>
+                                    <li><strong>Indemnités :</strong> Des conditions préférentielles selon votre contrat</li>
+                                    <li><strong>Économies :</strong> Vous économisez sur les intérêts restants</li>
+                                </ul>
+                                <p>Contactez notre service client pour simuler vos économies et connaître les modalités.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section Sécurité -->
+                    <div class="faq-section" id="securite">
+                        <h2 class="section-title">Sécurité et données</h2>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                                <span>Comment mes données personnelles sont-elles protégées ?</span>
+                                <span class="faq-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>La protection de vos données est notre priorité absolue :</p>
+                                <ul style="margin: 1rem 0; padding-left: 1.5rem; color: var(--muted);">
+                                    <li><strong>Chiffrement SSL 256 bits :</strong> Toutes vos communications sont cryptées</li>
+                                    <li><strong>Hébergement sécurisé :</strong> Serveurs en France avec certification ISO 27001</li>
+                                    <li><strong>Conformité RGPD :</strong> Respect strict de la réglementation européenne</li>
+                                    <li><strong>Accès restreint :</strong> Seules les personnes habilitées accèdent à vos données</li>
+                                </ul>
+                                <p>Vous pouvez exercer vos droits (accès, rectification, suppression) à tout moment en nous contactant.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                                <span>Comment fonctionne la signature électronique ?</span>
+                                <span class="faq-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Notre solution de signature électronique est certifiée et légalement équivalente à une signature manuscrite :</p>
+                                <ul style="margin: 1rem 0; padding-left: 1.5rem; color: var(--muted);">
+                                    <li><strong>Vérification d'identité :</strong> Confirmation par SMS et email</li>
+                                    <li><strong>Certificat électronique :</strong> Horodatage et traçabilité complète</li>
+                                    <li><strong>Valeur juridique :</strong> Reconnaissance légale en France et en Europe</li>
+                                    <li><strong>Conservation :</strong> Archivage sécurisé pendant 10 ans</li>
+                                </ul>
+                                <p>Vous recevez une copie de votre contrat signé immédiatement après validation.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                                <span>Que faites-vous pour lutter contre la fraude ?</span>
+                                <span class="faq-icon">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Nous avons mis en place plusieurs mesures de sécurité :</p>
+                                <ul style="margin: 1rem 0; padding-left: 1.5rem; color: var(--muted);">
+                                    <li><strong>Vérification d'identité :</strong> Contrôle systématique des pièces d'identité</li>
+                                    <li><strong>Analyse comportementale :</strong> Détection des anomalies de navigation</li>
+                                    <li><strong>Vérification des revenus :</strong> Contrôle croisé des justificatifs</li>
+                                    <li><strong>Partenariats bancaires :</strong> Échanges sécurisés avec les établissements</li>
+                                </ul>
+                                <p>En cas de doute, nos équipes peuvent demander des justificatifs complémentaires.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Sidebar -->
+                <div class="faq-sidebar">
+                    <!-- Categories -->
+                    <div class="faq-categories">
+                        <h3>Catégories</h3>
+                        <a href="#generale" class="category-link active">Questions générales</a>
+                        <a href="#taeg" class="category-link">TAEG et coûts</a>
+                        <a href="#securite" class="category-link">Sécurité et données</a>
+                        <a href="#contact" class="category-link">Nous contacter</a>
+                    </div>
+
+                    <!-- Security Info -->
+                    <div class="security-section">
+                        <h3>🔒 Sécurité & Conformité</h3>
+                        
+                        <div class="security-item">
+                            <div class="security-icon">🔐</div>
+                            <div class="security-text">
+                                <h4>Chiffrement SSL</h4>
+                                <p>256 bits - Sécurité bancaire</p>
+                            </div>
+                        </div>
+                        
+                        <div class="security-item">
+                            <div class="security-icon">🇪🇺</div>
+                            <div class="security-text">
+                                <h4>Conformité RGPD</h4>
+                                <p>Protection des données personnelles</p>
+                            </div>
+                        </div>
+                        
+                        <div class="security-item">
+                            <div class="security-icon">🏦</div>
+                            <div class="security-text">
+                                <h4>Partenaires agréés</h4>
+                                <p>Établissements financiers certifiés</p>
+                            </div>
+                        </div>
+                        
+                        <div class="security-item">
+                            <div class="security-icon">✍️</div>
+                            <div class="security-text">
+                                <h4>Signature électronique</h4>
+                                <p>Certifiée et juridiquement valide</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="contact-section" id="contact">
+                        <h3>Besoin d'aide ?</h3>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <div class="contact-icon">📞</div>
+                                <div class="contact-details">
+                                    <h4>Téléphone</h4>
+                                    <a href="tel:+33123456789">01 23 45 67 89</a>
+                                    <p style="font-size: 0.9rem; color: var(--muted);">Lun-Ven 9h-18h</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">✉️</div>
+                                <div class="contact-details">
+                                    <h4>Email</h4>
+                                    <a href="mailto:contact@estructura-financiera.fr">contact@estructura-financiera.fr</a>
+                                    <p style="font-size: 0.9rem; color: var(--muted);">Réponse sous 24h</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ESTRUCTURA FINANCIERA</h4>
+                    <p style="color: var(--muted);">Votre partenaire de confiance pour tous vos projets de financement.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <a href="index.html">Accueil</a>
+                    <a href="simulateur.html">Simulateur</a>
+                    <a href="demande.html">Faire une demande</a>
+                    <a href="faq.html">FAQ</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <a href="mailto:contact@estructura-financiera.fr">contact@estructura-financiera.fr</a>
+                    <a href="tel:+33123456789">01 23 45 67 89</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Légal</h4>
+                    <p style="color: var(--muted); font-size: 0.9rem; line-height: 1.6;">
+                        Informations indicatives. Sous réserve d'étude et d'acceptation. 
+                        Aucun frais à l'avance.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="year"></span> ESTRUCTURA FINANCIERA - Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Elements
+        const elements = {
+            faqQuestions: document.querySelectorAll('.faq-question'),
+            categoryLinks: document.querySelectorAll('.category-link'),
+            burger: document.querySelector('.burger'),
+            mobileNav: document.getElementById('mobileNav'),
+            closeMobile: document.querySelector('.close-mobile')
+        };
+
+        // FAQ Accordion functionality
+        function setupFAQ() {
+            elements.faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const answer = question.nextElementSibling;
+                    const icon = question.querySelector('.faq-icon');
+                    const isOpen = answer.classList.contains('active');
+                    
+                    // Close all other answers
+                    document.querySelectorAll('.faq-answer').forEach(ans => {
+                        ans.classList.remove('active');
+                    });
+                    document.querySelectorAll('.faq-icon').forEach(ic => {
+                        ic.textContent = '+';
+                        ic.classList.remove('rotated');
+                    });
+                    document.querySelectorAll('.faq-question').forEach(q => {
+                        q.classList.remove('active');
+                        q.setAttribute('aria-expanded', 'false');
+                    });
+                    
+                    // Toggle current answer
+                    if (!isOpen) {
+                        answer.classList.add('active');
+                        icon.textContent = '×';
+                        icon.classList.add('rotated');
+                        question.classList.add('active');
+                        question.setAttribute('aria-expanded', 'true');
+                    }
+                });
+
+                // Keyboard navigation
+                question.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        question.click();
+                    }
+                });
+            });
+        }
+
+        // Category navigation
+        function setupCategoryNavigation() {
+            elements.categoryLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Update active state
+                    elements.categoryLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                    
+                    // Smooth scroll to section
+                    const targetId = link.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    
+                    if (targetSection) {
+                        const headerHeight = document.querySelector('.header').offsetHeight;
+                        const targetPosition = targetSection.offsetTop - headerHeight - 20;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Update active category on scroll
+            window.addEventListener('scroll', () => {
+                const sections = ['generale', 'taeg', 'securite', 'contact'];
+                const headerHeight = document.querySelector('.header').offsetHeight;
+                const scrollPos = window.scrollY + headerHeight + 100;
+
+                sections.forEach(sectionId => {
+                    const section = document.getElementById(sectionId);
+                    if (section) {
+                        const sectionTop = section.offsetTop;
+                        const sectionBottom = sectionTop + section.offsetHeight;
+
+                        if (scrollPos >= sectionTop && scrollPos < sectionBottom) {
+                            elements.categoryLinks.forEach(link => {
+                                link.classList.remove('active');
+                                if (link.getAttribute('href') === '#' + sectionId) {
+                                    link.classList.add('active');
+                                }
+                            });
+                        }
+                    }
+                });
+            });
+        }
+
+        // Mobile navigation
+        function setupMobileNavigation() {
+            function toggleMobileNav() {
+                elements.mobileNav.classList.toggle('active');
+                document.body.style.overflow = elements.mobileNav.classList.contains('active') ? 'hidden' : '';
+            }
+
+            function closeMobileNav() {
+                elements.mobileNav.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            elements.burger.addEventListener('click', toggleMobileNav);
+            elements.closeMobile.addEventListener('click', closeMobileNav);
+
+            // Close on link click
+            elements.mobileNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', closeMobileNav);
+            });
+
+            // Close on Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && elements.mobileNav.classList.contains('active')) {
+                    closeMobileNav();
+                }
+            });
+        }
+
+        // Smooth scrolling for all anchor links
+        function setupSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        const headerHeight = document.querySelector('.header').offsetHeight;
+                        const targetPosition = target.offsetTop - headerHeight - 20;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Search functionality (basic)
+        function setupSearch() {
+            // Simple search that could be enhanced
+            const searchFAQ = (query) => {
+                const items = document.querySelectorAll('.faq-item');
+                const normalizedQuery = query.toLowerCase();
+                
+                items.forEach(item => {
+                    const question = item.querySelector('.faq-question span').textContent.toLowerCase();
+                    const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                    
+                    if (question.includes(normalizedQuery) || answer.includes(normalizedQuery)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = normalizedQuery ? 'none' : 'block';
+                    }
+                });
+            };
+
+            // Could add a search input later
+            window.searchFAQ = searchFAQ;
+        }
+
+        // Initialization
+        function init() {
+            setupFAQ();
+            setupCategoryNavigation();
+            setupMobileNavigation();
+            setupSmoothScrolling();
+            setupSearch();
+            
+            // Dynamic year in footer
+            document.getElementById('year').textContent = new Date().getFullYear();
+        }
+
+        // Launch when DOM is ready
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
