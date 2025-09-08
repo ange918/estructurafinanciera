@@ -696,8 +696,49 @@
                         <p>Le TAEG (Taux Annuel Effectif Global) inclut le taux d'intérêt nominal et tous les frais liés au crédit. Il représente le coût réel de votre emprunt.</p>
                     </div>
 
-                    <button class="cta-button" style="width: 100%; margin-top: 2rem;" id="faireDemandeBtn">
-                        Faire ma demande avec ces paramètres
+                    <div class="client-info-section" style="margin-top: 2rem; padding: 1.5rem; background: rgba(11, 163, 96, 0.05); border-radius: 12px; border-left: 4px solid var(--green);">
+                        <h3 style="margin-bottom: 1rem; color: var(--green);">📱 Recevoir cette simulation par WhatsApp</h3>
+                        <p style="margin-bottom: 1.5rem; color: var(--muted); font-size: 0.9rem;">Complétez vos informations pour recevoir instantanément votre simulation détaillée sur WhatsApp</p>
+                        
+                        <div class="client-form" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label for="clientNom" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Nom complet</label>
+                                <input type="text" id="clientNom" class="form-input" placeholder="Votre nom et prénom" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="clientTelephone" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Téléphone</label>
+                                <input type="tel" id="clientTelephone" class="form-input" placeholder="+33 6 XX XX XX XX" required>
+                            </div>
+                            
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label for="clientEmail" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email</label>
+                                <input type="email" id="clientEmail" class="form-input" placeholder="votre.email@exemple.com" required>
+                            </div>
+                            
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label for="projetType" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Type de projet</label>
+                                <select id="projetType" class="form-input" required>
+                                    <option value="">Sélectionnez votre projet</option>
+                                    <option value="Achat immobilier">Achat immobilier</option>
+                                    <option value="Travaux et rénovation">Travaux et rénovation</option>
+                                    <option value="Achat véhicule">Achat véhicule</option>
+                                    <option value="Équipement et électroménager">Équipement et électroménager</option>
+                                    <option value="Voyage et loisirs">Voyage et loisirs</option>
+                                    <option value="Rachat de crédits">Rachat de crédits</option>
+                                    <option value="Trésorerie personnelle">Trésorerie personnelle</option>
+                                    <option value="Autre projet">Autre projet</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="cta-button" style="width: 100%; margin-top: 1.5rem;" id="envoyerWhatsAppBtn">
+                        📱 Envoyer ma simulation sur WhatsApp
+                    </button>
+                    
+                    <button class="btn-secondary" style="width: 100%; margin-top: 1rem; color: var(--green); border-color: var(--green);" id="faireDemandeBtn">
+                        Faire ma demande complète avec ces paramètres
                     </button>
                 </div>
             </div>
@@ -784,6 +825,11 @@
             montantError: document.getElementById('montantError'),
             dureeError: document.getElementById('dureeError'),
             faireDemandeBtn: document.getElementById('faireDemandeBtn'),
+            envoyerWhatsAppBtn: document.getElementById('envoyerWhatsAppBtn'),
+            clientNom: document.getElementById('clientNom'),
+            clientTelephone: document.getElementById('clientTelephone'),
+            clientEmail: document.getElementById('clientEmail'),
+            projetType: document.getElementById('projetType'),
             burger: document.querySelector('.burger'),
             mobileNav: document.getElementById('mobileNav'),
             closeMobile: document.querySelector('.close-mobile')
@@ -986,6 +1032,84 @@
             });
         }
 
+        // Fonction d'envoi WhatsApp
+        async function envoyerSimulationWhatsApp() {
+            // Vérifier que tous les champs sont remplis
+            const nomClient = elements.clientNom.value.trim();
+            const telephone = elements.clientTelephone.value.trim();
+            const email = elements.clientEmail.value.trim();
+            const projet = elements.projetType.value;
+            
+            if (!nomClient || !telephone || !email || !projet) {
+                alert('⚠️ Veuillez remplir tous les champs pour recevoir votre simulation par WhatsApp');
+                return;
+            }
+            
+            // Vérifier qu'une simulation est disponible
+            const montant = parseFloat(elements.montant.value) || 0;
+            const duree = parseFloat(elements.duree.value) || 0;
+            
+            if (montant === 0 || duree === 0) {
+                alert('⚠️ Veuillez d\'abord calculer votre simulation avant de l\'envoyer');
+                return;
+            }
+            
+            // Préparer les données
+            const simulationData = {
+                nom: nomClient,
+                telephone: telephone,
+                email: email,
+                projet: projet,
+                montant: montant,
+                duree: duree,
+                mensualite: elements.mensualite.textContent,
+                taeg: elements.taeg.textContent,
+                cout_total: elements.coutCredit.textContent,
+                montant_total: elements.montantTotal.textContent,
+                assurance: elements.assurance.checked ? 'Oui' : 'Non'
+            };
+            
+            // Désactiver le bouton pendant l'envoi
+            const btn = elements.envoyerWhatsAppBtn;
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = '📤 Envoi en cours...';
+            btn.style.opacity = '0.7';
+            
+            try {
+                const response = await fetch('http://localhost:3000/send-simulation', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(simulationData)
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok && result.success) {
+                    btn.textContent = '✅ Envoyé avec succès!';
+                    btn.style.background = 'var(--green)';
+                    alert('✅ Votre simulation a été envoyée avec succès sur WhatsApp!\n\nVous recevrez les détails de votre simulation dans quelques instants.');
+                } else {
+                    throw new Error(result.message || 'Erreur lors de l\'envoi');
+                }
+                
+            } catch (error) {
+                console.error('Erreur:', error);
+                btn.textContent = '❌ Erreur d\'envoi';
+                btn.style.background = 'var(--danger)';
+                alert('❌ Erreur lors de l\'envoi de la simulation.\n\nVeuillez réessayer dans quelques instants ou contacter notre équipe.');
+            } finally {
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.textContent = originalText;
+                    btn.style.opacity = '1';
+                    btn.style.background = 'var(--green)';
+                }, 3000);
+            }
+        }
+
         // Initialisation
         function init() {
             syncInputs();
@@ -994,6 +1118,9 @@
             setupDemandeRedirection();
             setupKeyboardAccessibility();
             updateCalculations();
+            
+            // Ajouter l'événement pour le bouton WhatsApp
+            elements.envoyerWhatsAppBtn.addEventListener('click', envoyerSimulationWhatsApp);
             
             // Année dynamique dans le footer
             document.getElementById('year').textContent = new Date().getFullYear();

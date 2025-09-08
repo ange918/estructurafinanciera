@@ -217,4 +217,4 @@ if __name__ == '__main__':
     else:
         print("⚠️  Configuration Twilio manquante - vérifiez vos variables d'environnement")
     
-    app.run(host='0.0.0.0', port=5001, debug=True)
+    app.run(host='0.0.0.0', port=3000, debug=True)
