@@ -90,11 +90,14 @@
             border-radius: 8px;
             text-decoration: none;
             font-weight: 600;
-            transition: background-color 0.3s;
+            transition: all 0.3s ease;
+            transform: scale(1);
         }
 
         .cta-button:hover {
             background: var(--green-dark);
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(11, 163, 96, 0.3);
         }
 
         .burger {
@@ -215,12 +218,15 @@
             border-radius: 8px;
             text-decoration: none;
             font-weight: 600;
-            transition: all 0.3s;
+            transition: all 0.3s ease;
+            transform: scale(1);
         }
 
         .btn-secondary:hover {
             background: var(--white);
             color: var(--green);
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
         }
 
         /* Avantages Section */
@@ -247,6 +253,13 @@
             border-radius: 16px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.1);
             text-align: center;
+            transition: all 0.3s ease;
+            transform: scale(1);
+        }
+
+        .avantage-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
         }
 
         .avantage-icon {
@@ -278,11 +291,13 @@
             border-radius: 16px;
             overflow: hidden;
             box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
+            transition: all 0.3s ease;
+            transform: scale(1);
         }
 
         .offre-card:hover {
-            transform: translateY(-5px);
+            transform: scale(1.02) translateY(-5px);
+            box-shadow: 0 8px 35px rgba(0,0,0,0.15);
         }
 
         .offre-img {
@@ -321,6 +336,15 @@
             flex: 1;
             text-align: center;
             position: relative;
+            transition: all 0.3s ease;
+            transform: scale(1);
+            padding: 1rem;
+            border-radius: 12px;
+        }
+
+        .processus-step:hover {
+            transform: scale(1.02);
+            background: rgba(11, 163, 96, 0.03);
         }
 
         .processus-step:not(:last-child)::after {
@@ -371,6 +395,13 @@
             padding: 2rem;
             border-radius: 16px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            transform: scale(1);
+        }
+
+        .temoignage-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
         }
 
         .temoignage-header {
@@ -440,6 +471,15 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            transition: all 0.3s ease;
+            transform: scale(1);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .faq-question:hover {
+            transform: scale(1.01);
+            background: rgba(11, 163, 96, 0.05);
         }
 
         .faq-answer {
