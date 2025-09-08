@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Demande de crédit ESTRUCTURA FINANCIERA - Formulaire sécurisé en ligne pour votre demande de prêt.">
+    <title>Faire ma demande - ESTRUCTURA FINANCIERA</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --green: #0BA360;
+            --green-dark: #08784A;
+            --ink: #111827;
+            --muted: #6B7280;
+            --line: #E5E7EB;
+            --bg: #F7FAFC;
+            --white: #FFFFFF;
+            --warning: #EAB308;
+            --danger: #DC2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--green);
+            text-decoration: none;
+        }
+
+        .nav {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav a:hover {
+            color: var(--green);
+        }
+
+        .cta-button {
+            background: var(--green);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .cta-button:hover {
+            background: var(--green-dark);
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .burger span {
+            width: 25px;
+            height: 3px;
+            background: var(--ink);
+            transition: 0.3s;
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--white);
+            z-index: 2000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .mobile-nav.active {
+            display: flex;
+        }
+
+        .close-mobile {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--ink);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 3rem 0;
+        }
+
+        .demande-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .demande-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 1rem;
+        }
+
+        .demande-header p {
+            font-size: 1.2rem;
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Stepper */
+        .stepper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 60%;
+            right: -60%;
+            height: 3px;
+            background: var(--line);
+            z-index: 1;
+        }
+
+        .step.completed::after {
+            background: var(--green);
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--line);
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step.active .step-circle {
+            background: var(--green);
+            color: white;
+        }
+
+        .step.completed .step-circle {
+            background: var(--green);
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .step.active .step-label {
+            color: var(--green);
+            font-weight: 600;
+        }
+
+        /* Form Container */
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .form-content {
+            padding: 3rem;
+        }
+
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        .step-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: var(--ink);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--ink);
+        }
+
+        .form-group label.required::after {
+            content: ' *';
+            color: var(--danger);
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--line);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--green);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .error-message {
+            color: var(--danger);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .error-message.visible {
+            display: block;
+        }
+
+        .form-input.error {
+            border-color: var(--danger);
+        }
+
+        /* File Upload */
+        .file-upload {
+            position: relative;
+            border: 2px dashed var(--line);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        .file-upload:hover {
+            border-color: var(--green);
+        }
+
+        .file-upload.dragover {
+            border-color: var(--green);
+            background: rgba(11, 163, 96, 0.05);
+        }
+
+        .file-input {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-upload-icon {
+            font-size: 2rem;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .file-list {
+            margin-top: 1rem;
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg);
+            padding: 0.75rem;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+        }
+
+        .file-remove {
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 0.25rem 0.5rem;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        /* Revenue Info */
+        .revenue-info {
+            background: #F0FDF4;
+            border: 1px solid var(--green);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .revenue-info h4 {
+            color: var(--green);
+            margin-bottom: 1rem;
+        }
+
+        .taux-endettement {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--green);
+        }
+
+        /* Navigation Buttons */
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 2rem 3rem;
+            background: var(--bg);
+            border-top: 1px solid var(--line);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--green);
+            border: 2px solid var(--green);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--green);
+            color: white;
+        }
+
+        .btn-secondary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Success Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.8);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--green);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .modal h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--green);
+        }
+
+        .dossier-number {
+            font-family: 'Inter', monospace;
+            font-size: 1.2rem;
+            font-weight: 600;
+            background: var(--bg);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            color: var(--ink);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav, .header .cta-button {
+                display: none;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .stepper {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .step:not(:last-child)::after {
+                display: none;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-content {
+                padding: 2rem;
+            }
+
+            .form-navigation {
+                padding: 1.5rem 2rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .demande-header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .main-content {
+                padding: 2rem 0;
+            }
+
+            .form-content {
+                padding: 1.5rem;
+            }
+
+            .form-navigation {
+                padding: 1rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo" aria-label="Retour à l'accueil">ESTRUCTURA FINANCIERA</a>
+                
+                <nav>
+                    <ul class="nav">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="simulateur.html">Simulateur</a></li>
+                        <li><a href="demande.html" aria-current="page">Faire une demande</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <a href="simulateur.html" class="cta-button" aria-label="Simuler mon prêt">Simuler mon prêt</a>
+                
+                <div class="burger" aria-label="Menu mobile">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="close-mobile" aria-label="Fermer le menu">&times;</div>
+        <a href="index.html">Accueil</a>
+        <a href="simulateur.html">Simulateur</a>
+        <a href="demande.html">Faire une demande</a>
+        <a href="faq.html">FAQ</a>
+        <a href="index.html#contact">Contact</a>
+    </div>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Header -->
+            <div class="demande-header">
+                <h1>Faire ma demande de crédit</h1>
+                <p>Complétez votre dossier en 4 étapes simples. Vos données sont sécurisées et sauvegardées automatiquement.</p>
+            </div>
+
+            <!-- Stepper -->
+            <div class="stepper">
+                <div class="step active" data-step="1">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">Identité</div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">Revenus & Charges</div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Projet & Documents</div>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step-circle">4</div>
+                    <div class="step-label">Récapitulatif</div>
+                </div>
+            </div>
+
+            <!-- Form Container -->
+            <div class="form-container">
+                <form id="demandeForm" novalidate>
+                    <!-- Étape 1: Identité -->
+                    <div class="step-content active" data-step="1">
+                        <div class="form-content">
+                            <h2 class="step-title">Vos informations personnelles</h2>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="prenom" class="required">Prénom</label>
+                                    <input type="text" id="prenom" name="prenom" class="form-input" required>
+                                    <div class="error-message" id="prenomError" role="alert"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="nom" class="required">Nom</label>
+                                    <input type="text" id="nom" name="nom" class="form-input" required>
+                                    <div class="error-message" id="nomError" role="alert"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email" class="required">Email</label>
+                                    <input type="email" id="email" name="email" class="form-input" required>
+                                    <div class="error-message" id="emailError" role="alert"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="telephone" class="required">Téléphone</label>
+                                    <input type="tel" id="telephone" name="telephone" class="form-input" required placeholder="01 23 45 67 89">
+                                    <div class="error-message" id="telephoneError" role="alert"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dateNaissance" class="required">Date de naissance</label>
+                                <input type="date" id="dateNaissance" name="dateNaissance" class="form-input" required>
+                                <div class="error-message" id="dateNaissanceError" role="alert"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="adresse" class="required">Adresse complète</label>
+                                <textarea id="adresse" name="adresse" class="form-textarea" required placeholder="Numéro, rue, code postal, ville"></textarea>
+                                <div class="error-message" id="adresseError" role="alert"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Étape 2: Revenus & Charges -->
+                    <div class="step-content" data-step="2">
+                        <div class="form-content">
+                            <h2 class="step-title">Situation financière</h2>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="salaireNet" class="required">Salaire net mensuel (€)</label>
+                                    <input type="number" id="salaireNet" name="salaireNet" class="form-input" required min="0" step="50">
+                                    <div class="error-message" id="salaireNetError" role="alert"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="autresRevenus">Autres revenus mensuels (€)</label>
+                                    <input type="number" id="autresRevenus" name="autresRevenus" class="form-input" min="0" step="50" placeholder="0">
+                                    <div class="error-message" id="autresRevenusError" role="alert"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="chargesLogement" class="required">Charges logement mensuelles (€)</label>
+                                    <input type="number" id="chargesLogement" name="chargesLogement" class="form-input" required min="0" step="50" placeholder="Loyer ou crédit immobilier">
+                                    <div class="error-message" id="chargesLogementError" role="alert"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="autresCredits">Autres crédits mensuels (€)</label>
+                                    <input type="number" id="autresCredits" name="autresCredits" class="form-input" min="0" step="50" placeholder="0">
+                                    <div class="error-message" id="autresCreditsError" role="alert"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="personnesCharge">Nombre de personnes à charge</label>
+                                <select id="personnesCharge" name="personnesCharge" class="form-select">
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4 ou plus</option>
+                                </select>
+                            </div>
+
+                            <div class="revenue-info" id="revenueInfo" style="display: none;">
+                                <h4>Analyse de votre capacité d'endettement</h4>
+                                <div id="endettementAnalyse">
+                                    <p>Revenus nets totaux : <span id="revenusTotal" class="taux-endettement">0 €</span></p>
+                                    <p>Charges totales : <span id="chargesTotal" class="taux-endettement">0 €</span></p>
+                                    <p>Taux d'endettement estimé : <span id="tauxEndettement" class="taux-endettement">0%</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Étape 3: Projet & Documents -->
+                    <div class="step-content" data-step="3">
+                        <div class="form-content">
+                            <h2 class="step-title">Votre projet et documents</h2>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="typeCredit" class="required">Type de crédit</label>
+                                    <select id="typeCredit" name="typeCredit" class="form-select" required>
+                                        <option value="">Choisissez...</option>
+                                        <option value="personnel">Prêt personnel</option>
+                                        <option value="auto">Crédit auto</option>
+                                        <option value="travaux">Crédit travaux</option>
+                                        <option value="rachat">Rachat de crédits</option>
+                                    </select>
+                                    <div class="error-message" id="typeCreditError" role="alert"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="usageCredit">Usage du crédit</label>
+                                    <input type="text" id="usageCredit" name="usageCredit" class="form-input" placeholder="Précisez l'usage prévu">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="montantDemande" class="required">Montant demandé (€)</label>
+                                    <input type="number" id="montantDemande" name="montantDemande" class="form-input" required min="1000" max="75000" step="500">
+                                    <div class="error-message" id="montantDemandeError" role="alert"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="dureeDemande" class="required">Durée souhaitée (mois)</label>
+                                    <select id="dureeDemande" name="dureeDemande" class="form-select" required>
+                                        <option value="">Choisissez...</option>
+                                        <option value="12">12 mois</option>
+                                        <option value="24">24 mois</option>
+                                        <option value="36">36 mois</option>
+                                        <option value="48">48 mois</option>
+                                        <option value="60">60 mois</option>
+                                        <option value="72">72 mois</option>
+                                        <option value="84">84 mois</option>
+                                    </select>
+                                    <div class="error-message" id="dureeDemandeError" role="alert"></div>
+                                </div>
+                            </div>
+
+                            <!-- Documents -->
+                            <h3 style="margin: 2rem 0 1rem;">Documents requis</h3>
+                            
+                            <div class="form-group">
+                                <label for="pieceIdentite" class="required">Pièce d'identité</label>
+                                <div class="file-upload" id="pieceIdentiteUpload">
+                                    <input type="file" id="pieceIdentite" name="pieceIdentite" class="file-input" accept="image/*,.pdf" required>
+                                    <div class="file-upload-icon">📎</div>
+                                    <p>Cliquez ou glissez votre pièce d'identité</p>
+                                    <p style="font-size: 0.9rem; color: var(--muted);">Formats acceptés : JPG, PNG, PDF (max 5Mo)</p>
+                                </div>
+                                <div class="file-list" id="pieceIdentiteList"></div>
+                                <div class="error-message" id="pieceIdentiteError" role="alert"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="justificatifSalaire" class="required">Justificatif de salaire (3 derniers bulletins)</label>
+                                <div class="file-upload" id="justificatifSalaireUpload">
+                                    <input type="file" id="justificatifSalaire" name="justificatifSalaire" class="file-input" accept=".pdf,.jpg,.png" multiple required>
+                                    <div class="file-upload-icon">📄</div>
+                                    <p>Cliquez ou glissez vos bulletins de salaire</p>
+                                    <p style="font-size: 0.9rem; color: var(--muted);">3 derniers bulletins requis</p>
+                                </div>
+                                <div class="file-list" id="justificatifSalaireList"></div>
+                                <div class="error-message" id="justificatifSalaireError" role="alert"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="rib" class="required">RIB (Relevé d'Identité Bancaire)</label>
+                                <div class="file-upload" id="ribUpload">
+                                    <input type="file" id="rib" name="rib" class="file-input" accept="image/*,.pdf" required>
+                                    <div class="file-upload-icon">🏦</div>
+                                    <p>Cliquez ou glissez votre RIB</p>
+                                </div>
+                                <div class="file-list" id="ribList"></div>
+                                <div class="error-message" id="ribError" role="alert"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Étape 4: Récapitulatif -->
+                    <div class="step-content" data-step="4">
+                        <div class="form-content">
+                            <h2 class="step-title">Récapitulatif de votre demande</h2>
+                            
+                            <div id="recapitulatif" style="line-height: 1.8;">
+                                <!-- Contenu généré dynamiquement -->
+                            </div>
+
+                            <div style="background: var(--bg); padding: 1.5rem; border-radius: 8px; margin: 2rem 0;">
+                                <label style="display: flex; align-items: flex-start; gap: 0.75rem; cursor: pointer;">
+                                    <input type="checkbox" id="consentementRGPD" name="consentementRGPD" required style="margin-top: 0.25rem;">
+                                    <span style="font-size: 0.9rem; line-height: 1.6;">
+                                        J'accepte que mes données personnelles soient traitées par ESTRUCTURA FINANCIERA dans le cadre de ma demande de crédit, conformément au RGPD. 
+                                        Je peux exercer mes droits (accès, rectification, suppression) en contactant notre service client.
+                                    </span>
+                                </label>
+                                <div class="error-message" id="consentementRGPDError" role="alert"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation -->
+                    <div class="form-navigation">
+                        <button type="button" id="prevBtn" class="btn-secondary" disabled>Précédent</button>
+                        <button type="button" id="nextBtn" class="cta-button">Suivant</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal" aria-modal="true" role="dialog">
+        <div class="modal-content">
+            <div class="success-icon">✓</div>
+            <h3>Demande envoyée avec succès !</h3>
+            <p>Votre demande de crédit a été transmise à nos équipes.</p>
+            <div class="dossier-number">
+                Numéro de dossier : <span id="numeroDossier"></span>
+            </div>
+            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem;">
+                Vous recevrez une réponse de principe sous 24h par email. 
+                Conservez précieusement votre numéro de dossier.
+            </p>
+            <button class="cta-button" onclick="window.location.href='index.html'">Retour à l'accueil</button>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const STEPS_TOTAL = 4;
+        let currentStep = 1;
+        let formData = {};
+
+        // Elements
+        const elements = {
+            form: document.getElementById('demandeForm'),
+            prevBtn: document.getElementById('prevBtn'),
+            nextBtn: document.getElementById('nextBtn'),
+            successModal: document.getElementById('successModal'),
+            numeroDossier: document.getElementById('numeroDossier'),
+            recapitulatif: document.getElementById('recapitulatif'),
+            revenueInfo: document.getElementById('revenueInfo'),
+            burger: document.querySelector('.burger'),
+            mobileNav: document.getElementById('mobileNav'),
+            closeMobile: document.querySelector('.close-mobile')
+        };
+
+        // Chargement des paramètres URL (depuis le simulateur)
+        function loadURLParams() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('k')) {
+                document.getElementById('montantDemande').value = params.get('k');
+            }
+            if (params.get('n')) {
+                document.getElementById('dureeDemande').value = params.get('n');
+            }
+        }
+
+        // Formatage des montants
+        function formatEuro(amount) {
+            return new Intl.NumberFormat('fr-FR', {
+                style: 'currency',
+                currency: 'EUR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        // Validation des champs
+        function validateField(field, value) {
+            const errorElement = document.getElementById(field.name + 'Error');
+            let isValid = true;
+            let message = '';
+
+            switch(field.name) {
+                case 'prenom':
+                case 'nom':
+                    if (!value.trim()) {
+                        isValid = false;
+                        message = 'Ce champ est requis.';
+                    } else if (value.trim().length < 2) {
+                        isValid = false;
+                        message = 'Minimum 2 caractères.';
+                    }
+                    break;
+
+                case 'email':
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!value.trim()) {
+                        isValid = false;
+                        message = 'L\'email est requis.';
+                    } else if (!emailRegex.test(value)) {
+                        isValid = false;
+                        message = 'Format email invalide.';
+                    }
+                    break;
+
+                case 'telephone':
+                    const phoneRegex = /^(?:(?:\+|00)33|0)\s*[1-9](?:[\s.-]*\d{2}){4}$/;
+                    if (!value.trim()) {
+                        isValid = false;
+                        message = 'Le téléphone est requis.';
+                    } else if (!phoneRegex.test(value.replace(/\s/g, ''))) {
+                        isValid = false;
+                        message = 'Format téléphone invalide.';
+                    }
+                    break;
+
+                case 'dateNaissance':
+                    if (!value) {
+                        isValid = false;
+                        message = 'La date de naissance est requise.';
+                    } else {
+                        const birthDate = new Date(value);
+                        const today = new Date();
+                        const age = today.getFullYear() - birthDate.getFullYear();
+                        if (age < 18 || age > 80) {
+                            isValid = false;
+                            message = 'Vous devez avoir entre 18 et 80 ans.';
+                        }
+                    }
+                    break;
+
+                case 'adresse':
+                    if (!value.trim()) {
+                        isValid = false;
+                        message = 'L\'adresse est requise.';
+                    } else if (value.trim().length < 10) {
+                        isValid = false;
+                        message = 'Adresse trop courte.';
+                    }
+                    break;
+
+                case 'salaireNet':
+                    if (!value || value < 500) {
+                        isValid = false;
+                        message = 'Salaire minimum 500€.';
+                    }
+                    break;
+
+                case 'chargesLogement':
+                    if (!value || value < 0) {
+                        isValid = false;
+                        message = 'Ce champ est requis.';
+                    }
+                    break;
+
+                case 'typeCredit':
+                    if (!value) {
+                        isValid = false;
+                        message = 'Veuillez sélectionner un type de crédit.';
+                    }
+                    break;
+
+                case 'montantDemande':
+                    if (!value || value < 1000 || value > 75000) {
+                        isValid = false;
+                        message = 'Montant entre 1 000€ et 75 000€.';
+                    }
+                    break;
+
+                case 'dureeDemande':
+                    if (!value) {
+                        isValid = false;
+                        message = 'Veuillez sélectionner une durée.';
+                    }
+                    break;
+            }
+
+            // Mise à jour de l'affichage d'erreur
+            if (errorElement) {
+                if (isValid) {
+                    errorElement.classList.remove('visible');
+                    field.classList.remove('error');
+                } else {
+                    errorElement.textContent = message;
+                    errorElement.classList.add('visible');
+                    field.classList.add('error');
+                }
+            }
+
+            return isValid;
+        }
+
+        // Validation d'une étape
+        function validateStep(step) {
+            let isValid = true;
+            const stepContent = document.querySelector(`.step-content[data-step="${step}"]`);
+            const requiredFields = stepContent.querySelectorAll('input[required], select[required], textarea[required]');
+
+            requiredFields.forEach(field => {
+                if (!validateField(field, field.value)) {
+                    isValid = false;
+                }
+            });
+
+            // Validation spécifique étape 4
+            if (step === 4) {
+                const consentement = document.getElementById('consentementRGPD');
+                if (!consentement.checked) {
+                    const errorElement = document.getElementById('consentementRGPDError');
+                    errorElement.textContent = 'Vous devez accepter le traitement de vos données.';
+                    errorElement.classList.add('visible');
+                    isValid = false;
+                } else {
+                    document.getElementById('consentementRGPDError').classList.remove('visible');
+                }
+            }
+
+            return isValid;
+        }
+
+        // Calcul du taux d'endettement
+        function calculateEndettement() {
+            const salaireNet = parseFloat(document.getElementById('salaireNet').value) || 0;
+            const autresRevenus = parseFloat(document.getElementById('autresRevenus').value) || 0;
+            const chargesLogement = parseFloat(document.getElementById('chargesLogement').value) || 0;
+            const autresCredits = parseFloat(document.getElementById('autresCredits').value) || 0;
+
+            const revenusTotal = salaireNet + autresRevenus;
+            const chargesTotal = chargesLogement + autresCredits;
+            const tauxEndettement = revenusTotal > 0 ? (chargesTotal / revenusTotal) * 100 : 0;
+
+            if (revenusTotal > 0) {
+                document.getElementById('revenusTotal').textContent = formatEuro(revenusTotal);
+                document.getElementById('chargesTotal').textContent = formatEuro(chargesTotal);
+                document.getElementById('tauxEndettement').textContent = tauxEndettement.toFixed(1) + '%';
+                elements.revenueInfo.style.display = 'block';
+            }
+        }
+
+        // Gestion des uploads de fichiers
+        function setupFileUploads() {
+            const fileInputs = document.querySelectorAll('.file-input');
+            
+            fileInputs.forEach(input => {
+                const uploadZone = input.closest('.file-upload');
+                const fileList = document.getElementById(input.id + 'List');
+
+                // Click upload
+                uploadZone.addEventListener('click', () => input.click());
+
+                // Drag & drop
+                uploadZone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    uploadZone.classList.add('dragover');
+                });
+
+                uploadZone.addEventListener('dragleave', () => {
+                    uploadZone.classList.remove('dragover');
+                });
+
+                uploadZone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    uploadZone.classList.remove('dragover');
+                    input.files = e.dataTransfer.files;
+                    displayFiles(input, fileList);
+                });
+
+                // File selection
+                input.addEventListener('change', () => {
+                    displayFiles(input, fileList);
+                });
+            });
+        }
+
+        // Affichage des fichiers sélectionnés
+        function displayFiles(input, fileList) {
+            fileList.innerHTML = '';
+            
+            Array.from(input.files).forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                
+                fileItem.innerHTML = `
+                    <span>${file.name} (${(file.size / 1024 / 1024).toFixed(2)} Mo)</span>
+                    <button type="button" class="file-remove" onclick="removeFile('${input.id}', ${index})">Supprimer</button>
+                `;
+                
+                fileList.appendChild(fileItem);
+            });
+        }
+
+        // Suppression de fichier
+        function removeFile(inputId, index) {
+            const input = document.getElementById(inputId);
+            const dt = new DataTransfer();
+            
+            Array.from(input.files).forEach((file, i) => {
+                if (i !== index) dt.items.add(file);
+            });
+            
+            input.files = dt.files;
+            displayFiles(input, document.getElementById(inputId + 'List'));
+        }
+
+        // Navigation entre étapes
+        function updateStep(newStep) {
+            // Cacher l'étape actuelle
+            document.querySelector(`.step-content[data-step="${currentStep}"]`).classList.remove('active');
+            document.querySelector(`.step[data-step="${currentStep}"]`).classList.remove('active');
+
+            // Marquer les étapes précédentes comme complétées
+            if (newStep > currentStep) {
+                document.querySelector(`.step[data-step="${currentStep}"]`).classList.add('completed');
+            }
+
+            // Afficher la nouvelle étape
+            currentStep = newStep;
+            document.querySelector(`.step-content[data-step="${currentStep}"]`).classList.add('active');
+            document.querySelector(`.step[data-step="${currentStep}"]`).classList.add('active');
+
+            // Mise à jour des boutons
+            elements.prevBtn.disabled = currentStep === 1;
+            elements.nextBtn.textContent = currentStep === STEPS_TOTAL ? 'Signer électroniquement' : 'Suivant';
+
+            // Génération du récapitulatif
+            if (currentStep === 4) {
+                generateRecapitulatif();
+            }
+
+            // Sauvegarde automatique
+            saveFormData();
+
+            // Scroll vers le haut
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Génération du récapitulatif
+        function generateRecapitulatif() {
+            const data = new FormData(elements.form);
+            let html = '<div style="display: grid; gap: 2rem;">';
+
+            // Informations personnelles
+            html += '<div><h3 style="color: var(--green); margin-bottom: 1rem;">Informations personnelles</h3>';
+            html += `<p><strong>Nom :</strong> ${data.get('prenom')} ${data.get('nom')}</p>`;
+            html += `<p><strong>Email :</strong> ${data.get('email')}</p>`;
+            html += `<p><strong>Téléphone :</strong> ${data.get('telephone')}</p>`;
+            html += `<p><strong>Date de naissance :</strong> ${new Date(data.get('dateNaissance')).toLocaleDateString('fr-FR')}</p>`;
+            html += '</div>';
+
+            // Situation financière
+            const salaireNet = parseFloat(data.get('salaireNet')) || 0;
+            const autresRevenus = parseFloat(data.get('autresRevenus')) || 0;
+            html += '<div><h3 style="color: var(--green); margin-bottom: 1rem;">Situation financière</h3>';
+            html += `<p><strong>Revenus totaux :</strong> ${formatEuro(salaireNet + autresRevenus)}</p>`;
+            html += `<p><strong>Charges logement :</strong> ${formatEuro(parseFloat(data.get('chargesLogement')) || 0)}</p>`;
+            html += `<p><strong>Personnes à charge :</strong> ${data.get('personnesCharge')}</p>`;
+            html += '</div>';
+
+            // Projet de crédit
+            html += '<div><h3 style="color: var(--green); margin-bottom: 1rem;">Votre projet</h3>';
+            html += `<p><strong>Type :</strong> ${document.querySelector('#typeCredit option:checked').textContent}</p>`;
+            html += `<p><strong>Montant :</strong> ${formatEuro(parseFloat(data.get('montantDemande')))}</p>`;
+            html += `<p><strong>Durée :</strong> ${data.get('dureeDemande')} mois</p>`;
+            if (data.get('usageCredit')) {
+                html += `<p><strong>Usage :</strong> ${data.get('usageCredit')}</p>`;
+            }
+            html += '</div>';
+
+            html += '</div>';
+            elements.recapitulatif.innerHTML = html;
+        }
+
+        // Sauvegarde automatique dans localStorage
+        function saveFormData() {
+            const data = new FormData(elements.form);
+            const saveData = {};
+            for (let [key, value] of data.entries()) {
+                saveData[key] = value;
+            }
+            localStorage.setItem('demandeCredit', JSON.stringify(saveData));
+        }
+
+        // Chargement des données sauvegardées
+        function loadSavedData() {
+            const savedData = localStorage.getItem('demandeCredit');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                Object.keys(data).forEach(key => {
+                    const field = document.querySelector(`[name="${key}"]`);
+                    if (field && field.type !== 'file') {
+                        if (field.type === 'checkbox') {
+                            field.checked = data[key] === 'on';
+                        } else {
+                            field.value = data[key];
+                        }
+                    }
+                });
+            }
+        }
+
+        // Génération d'un numéro de dossier
+        function generateDossierNumber() {
+            const date = new Date();
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+            return `EF${year}${month}${random}`;
+        }
+
+        // Soumission du formulaire
+        function submitForm() {
+            // Simulation de l'envoi
+            const numeroDossier = generateDossierNumber();
+            elements.numeroDossier.textContent = numeroDossier;
+            elements.successModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            // Suppression des données sauvegardées
+            localStorage.removeItem('demandeCredit');
+        }
+
+        // Navigation mobile
+        function setupMobileNavigation() {
+            function toggleMobileNav() {
+                elements.mobileNav.classList.toggle('active');
+                document.body.style.overflow = elements.mobileNav.classList.contains('active') ? 'hidden' : '';
+            }
+
+            function closeMobileNav() {
+                elements.mobileNav.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            elements.burger.addEventListener('click', toggleMobileNav);
+            elements.closeMobile.addEventListener('click', closeMobileNav);
+
+            elements.mobileNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', closeMobileNav);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (elements.mobileNav.classList.contains('active')) {
+                        closeMobileNav();
+                    }
+                    if (elements.successModal.classList.contains('active')) {
+                        elements.successModal.classList.remove('active');
+                        document.body.style.overflow = '';
+                    }
+                }
+            });
+        }
+
+        // Event listeners
+        function setupEventListeners() {
+            // Navigation
+            elements.nextBtn.addEventListener('click', () => {
+                if (currentStep < STEPS_TOTAL) {
+                    if (validateStep(currentStep)) {
+                        updateStep(currentStep + 1);
+                    }
+                } else {
+                    // Dernière étape - soumission
+                    if (validateStep(currentStep)) {
+                        submitForm();
+                    }
+                }
+            });
+
+            elements.prevBtn.addEventListener('click', () => {
+                if (currentStep > 1) {
+                    updateStep(currentStep - 1);
+                }
+            });
+
+            // Validation en temps réel
+            elements.form.addEventListener('input', (e) => {
+                if (e.target.matches('input, select, textarea')) {
+                    validateField(e.target, e.target.value);
+                }
+            });
+
+            // Calcul endettement
+            ['salaireNet', 'autresRevenus', 'chargesLogement', 'autresCredits'].forEach(id => {
+                const field = document.getElementById(id);
+                if (field) {
+                    field.addEventListener('input', calculateEndettement);
+                }
+            });
+
+            // Formatage téléphone
+            const telephone = document.getElementById('telephone');
+            telephone.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.startsWith('33')) {
+                    value = '0' + value.substring(2);
+                }
+                value = value.replace(/(\d{2})(?=\d)/g, '$1 ');
+                e.target.value = value.substring(0, 14);
+            });
+        }
+
+        // Initialisation
+        function init() {
+            loadURLParams();
+            loadSavedData();
+            setupFileUploads();
+            setupMobileNavigation();
+            setupEventListeners();
+            
+            // Focus sur le premier champ
+            setTimeout(() => {
+                document.getElementById('prenom').focus();
+            }, 100);
+        }
+
+        // Exposition globale pour les handlers inline
+        window.removeFile = removeFile;
+
+        // Lancement
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
