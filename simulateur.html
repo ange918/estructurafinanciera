@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Simulateur de crédit ESTRUCTURA FINANCIERA - Calculez votre mensualité, TAEG et coût total en temps réel.">
+    <title>Simulateur de crédit - ESTRUCTURA FINANCIERA</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --green: #0BA360;
+            --green-dark: #08784A;
+            --ink: #111827;
+            --muted: #6B7280;
+            --line: #E5E7EB;
+            --bg: #F7FAFC;
+            --white: #FFFFFF;
+            --warning: #EAB308;
+            --danger: #DC2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--green);
+            text-decoration: none;
+        }
+
+        .nav {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav a:hover {
+            color: var(--green);
+        }
+
+        .cta-button {
+            background: var(--green);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .cta-button:hover {
+            background: var(--green-dark);
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .burger span {
+            width: 25px;
+            height: 3px;
+            background: var(--ink);
+            transition: 0.3s;
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--white);
+            z-index: 2000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .mobile-nav.active {
+            display: flex;
+        }
+
+        .close-mobile {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--ink);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 3rem 0;
+        }
+
+        .simulateur-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .simulateur-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 1rem;
+        }
+
+        .simulateur-header p {
+            font-size: 1.2rem;
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .simulateur-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .simulateur-form {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .simulateur-results {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--ink);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--line);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--green);
+        }
+
+        .input-suffix {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .range-group {
+            margin-top: 1rem;
+        }
+
+        .range-input {
+            width: 100%;
+            margin: 0.5rem 0;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            background: var(--line);
+            border-radius: 3px;
+            outline: none;
+        }
+
+        .range-input::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: var(--green);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .range-input::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: var(--green);
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+        }
+
+        .range-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-top: 0.5rem;
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .control-btn {
+            background: var(--line);
+            border: none;
+            padding: 0.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            min-width: 40px;
+        }
+
+        .control-btn:hover {
+            background: var(--green);
+            color: white;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .checkbox-input {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--green);
+        }
+
+        .checkbox-label {
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .results-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--ink);
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .result-value {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--green);
+        }
+
+        .result-value.large {
+            font-size: 1.8rem;
+        }
+
+        .taeg-info {
+            background: #F0FDF4;
+            border: 1px solid var(--green);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .taeg-info h4 {
+            color: var(--green);
+            margin-bottom: 0.5rem;
+        }
+
+        .taeg-info p {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .error-message {
+            color: var(--danger);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .error-message.visible {
+            display: block;
+        }
+
+        .hypotheses {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-top: 3rem;
+        }
+
+        .hypotheses h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .hypotheses p {
+            color: var(--muted);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .formula {
+            background: var(--bg);
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Inter', monospace;
+            font-size: 0.9rem;
+            color: var(--ink);
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--ink);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: var(--muted);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav, .header .cta-button {
+                display: none;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .simulateur-header h1 {
+                font-size: 2rem;
+            }
+
+            .simulateur-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .simulateur-form, .simulateur-results {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .main-content {
+                padding: 2rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo" aria-label="Retour à l'accueil">ESTRUCTURA FINANCIERA</a>
+                
+                <nav>
+                    <ul class="nav">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="simulateur.html" aria-current="page">Simulateur</a></li>
+                        <li><a href="demande.html">Faire une demande</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <a href="demande.html" class="cta-button" aria-label="Faire ma demande">Faire ma demande</a>
+                
+                <div class="burger" aria-label="Menu mobile">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="close-mobile" aria-label="Fermer le menu">&times;</div>
+        <a href="index.html">Accueil</a>
+        <a href="simulateur.html">Simulateur</a>
+        <a href="demande.html">Faire une demande</a>
+        <a href="faq.html">FAQ</a>
+        <a href="index.html#contact">Contact</a>
+    </div>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Simulateur Header -->
+            <div class="simulateur-header">
+                <h1>Simulateur de crédit</h1>
+                <p>Calculez votre mensualité, le TAEG et le coût total de votre crédit en temps réel. Simulation gratuite et sans engagement.</p>
+            </div>
+
+            <!-- Simulateur Container -->
+            <div class="simulateur-container">
+                <!-- Formulaire de simulation -->
+                <div class="simulateur-form">
+                    <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 2rem;">Paramètres de votre crédit</h2>
+                    
+                    <!-- Montant -->
+                    <div class="form-group">
+                        <label for="montant">Montant souhaité</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="montant" class="form-input" value="15000" min="1000" max="75000" step="500">
+                            <span class="input-suffix">€</span>
+                        </div>
+                        <div class="range-group">
+                            <input type="range" id="montantRange" class="range-input" min="1000" max="75000" value="15000" step="500">
+                            <div class="range-labels">
+                                <span>1 000€</span>
+                                <span>75 000€</span>
+                            </div>
+                        </div>
+                        <div class="control-buttons">
+                            <button class="control-btn" type="button" data-action="decrease" data-target="montant">-</button>
+                            <button class="control-btn" type="button" data-action="increase" data-target="montant">+</button>
+                        </div>
+                        <div class="error-message" id="montantError" role="alert" aria-live="polite"></div>
+                    </div>
+
+                    <!-- Durée -->
+                    <div class="form-group">
+                        <label for="duree">Durée de remboursement</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="duree" class="form-input" value="48" min="6" max="84" step="6">
+                            <span class="input-suffix">mois</span>
+                        </div>
+                        <div class="range-group">
+                            <input type="range" id="dureeRange" class="range-input" min="6" max="84" value="48" step="6">
+                            <div class="range-labels">
+                                <span>6 mois</span>
+                                <span>84 mois</span>
+                            </div>
+                        </div>
+                        <div class="control-buttons">
+                            <button class="control-btn" type="button" data-action="decrease" data-target="duree">-</button>
+                            <button class="control-btn" type="button" data-action="increase" data-target="duree">+</button>
+                        </div>
+                        <div class="error-message" id="dureeError" role="alert" aria-live="polite"></div>
+                    </div>
+
+                    <!-- Assurance -->
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="assurance" class="checkbox-input">
+                        <label for="assurance" class="checkbox-label">Souscrire une assurance emprunteur (+0,40%)</label>
+                    </div>
+                </div>
+
+                <!-- Résultats -->
+                <div class="simulateur-results">
+                    <h2 class="results-title">Vos résultats</h2>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Mensualité</span>
+                        <span class="result-value large" id="mensualite">0 €</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">TAEG</span>
+                        <span class="result-value" id="taeg">0,00%</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Coût du crédit</span>
+                        <span class="result-value" id="coutCredit">0 €</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Montant total dû</span>
+                        <span class="result-value" id="montantTotal">0 €</span>
+                    </div>
+
+                    <div class="taeg-info">
+                        <h4>Information TAEG</h4>
+                        <p>Le TAEG (Taux Annuel Effectif Global) inclut le taux d'intérêt nominal et tous les frais liés au crédit. Il représente le coût réel de votre emprunt.</p>
+                    </div>
+
+                    <button class="cta-button" style="width: 100%; margin-top: 2rem;" id="faireDemandeBtn">
+                        Faire ma demande avec ces paramètres
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hypothèses de calcul -->
+            <div class="hypotheses">
+                <h3>Hypothèses de calcul</h3>
+                <p>
+                    <strong>Taux nominal de base :</strong> 6,90% (exemple indicatif)<br>
+                    <strong>Assurance emprunteur :</strong> +0,40% si souscrite<br>
+                    <strong>Formule utilisée :</strong> Calcul d'annuité constante
+                </p>
+                <div class="formula">
+                    Mensualité = K × [i / (1 - (1 + i)^(-n))]
+                </div>
+                <p>
+                    Où :<br>
+                    • K = montant emprunté<br>
+                    • i = taux mensuel (TAEG / 12)<br>
+                    • n = nombre de mensualités<br><br>
+                    <em style="color: var(--muted); font-size: 0.9rem;">
+                        Simulation à titre indicatif. L'offre définitive sera établie après étude de votre dossier. 
+                        Aucun versement de quelque nature que ce soit ne peut être exigé d'un particulier avant l'obtention d'un ou plusieurs prêts d'argent.
+                    </em>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ESTRUCTURA FINANCIERA</h4>
+                    <p style="color: var(--muted);">Votre partenaire de confiance pour tous vos projets de financement.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <a href="index.html">Accueil</a>
+                    <a href="simulateur.html">Simulateur</a>
+                    <a href="demande.html">Faire une demande</a>
+                    <a href="faq.html">FAQ</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <a href="mailto:contact@estructura-financiera.fr">contact@estructura-financiera.fr</a>
+                    <a href="tel:+33123456789">01 23 45 67 89</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="year"></span> ESTRUCTURA FINANCIERA - Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Configuration
+        const CONFIG = {
+            TAUX_NOMINAL_BASE: 6.9,
+            TAUX_ASSURANCE: 0.4,
+            MONTANT_MIN: 1000,
+            MONTANT_MAX: 75000,
+            DUREE_MIN: 6,
+            DUREE_MAX: 84,
+            STEP_MONTANT: 500,
+            STEP_DUREE: 6
+        };
+
+        // Elements
+        const elements = {
+            montant: document.getElementById('montant'),
+            montantRange: document.getElementById('montantRange'),
+            duree: document.getElementById('duree'),
+            dureeRange: document.getElementById('dureeRange'),
+            assurance: document.getElementById('assurance'),
+            mensualite: document.getElementById('mensualite'),
+            taeg: document.getElementById('taeg'),
+            coutCredit: document.getElementById('coutCredit'),
+            montantTotal: document.getElementById('montantTotal'),
+            montantError: document.getElementById('montantError'),
+            dureeError: document.getElementById('dureeError'),
+            faireDemandeBtn: document.getElementById('faireDemandeBtn'),
+            burger: document.querySelector('.burger'),
+            mobileNav: document.getElementById('mobileNav'),
+            closeMobile: document.querySelector('.close-mobile')
+        };
+
+        // Formatage des montants en euros
+        function formatEuro(amount) {
+            return new Intl.NumberFormat('fr-FR', {
+                style: 'currency',
+                currency: 'EUR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        // Validation des bornes
+        function validateInput(field, value, min, max) {
+            const errorElement = elements[field + 'Error'];
+            
+            if (value < min || value > max) {
+                errorElement.textContent = `Veuillez saisir une valeur entre ${formatEuro ? formatEuro(min) : min} et ${formatEuro ? formatEuro(max) : max}.`;
+                errorElement.classList.add('visible');
+                return false;
+            } else {
+                errorElement.classList.remove('visible');
+                return true;
+            }
+        }
+
+        // Calcul de la mensualité
+        function calculerMensualite(capital, tauxAnnuel, nbMois) {
+            if (tauxAnnuel === 0) {
+                return capital / nbMois;
+            }
+            
+            const tauxMensuel = tauxAnnuel / 100 / 12;
+            return capital * (tauxMensuel / (1 - Math.pow(1 + tauxMensuel, -nbMois)));
+        }
+
+        // Mise à jour des calculs
+        function updateCalculations() {
+            const montant = parseFloat(elements.montant.value) || 0;
+            const duree = parseFloat(elements.duree.value) || 0;
+            const avecAssurance = elements.assurance.checked;
+            
+            // Validation
+            const montantValid = validateInput('montant', montant, CONFIG.MONTANT_MIN, CONFIG.MONTANT_MAX);
+            const dureeValid = validateInput('duree', duree, CONFIG.DUREE_MIN, CONFIG.DUREE_MAX);
+            
+            if (!montantValid || !dureeValid || montant === 0 || duree === 0) {
+                elements.mensualite.textContent = '0 €';
+                elements.taeg.textContent = '0,00%';
+                elements.coutCredit.textContent = '0 €';
+                elements.montantTotal.textContent = '0 €';
+                return;
+            }
+
+            // Calcul du TAEG
+            let taegCalcule = CONFIG.TAUX_NOMINAL_BASE;
+            if (avecAssurance) {
+                taegCalcule += CONFIG.TAUX_ASSURANCE;
+            }
+
+            // Calcul de la mensualité
+            const mensualiteCalculee = calculerMensualite(montant, taegCalcule, duree);
+            const montantTotalDu = mensualiteCalculee * duree;
+            const coutCredit = montantTotalDu - montant;
+
+            // Mise à jour de l'affichage
+            elements.mensualite.textContent = formatEuro(mensualiteCalculee);
+            elements.taeg.textContent = taegCalcule.toFixed(2) + '%';
+            elements.coutCredit.textContent = formatEuro(coutCredit);
+            elements.montantTotal.textContent = formatEuro(montantTotalDu);
+        }
+
+        // Synchronisation input/range
+        function syncInputs() {
+            elements.montant.addEventListener('input', (e) => {
+                elements.montantRange.value = e.target.value;
+                updateCalculations();
+            });
+
+            elements.montantRange.addEventListener('input', (e) => {
+                elements.montant.value = e.target.value;
+                updateCalculations();
+            });
+
+            elements.duree.addEventListener('input', (e) => {
+                elements.dureeRange.value = e.target.value;
+                updateCalculations();
+            });
+
+            elements.dureeRange.addEventListener('input', (e) => {
+                elements.duree.value = e.target.value;
+                updateCalculations();
+            });
+
+            elements.assurance.addEventListener('change', updateCalculations);
+        }
+
+        // Boutons +/-
+        function setupControlButtons() {
+            document.querySelectorAll('.control-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const action = e.target.dataset.action;
+                    const target = e.target.dataset.target;
+                    const input = document.getElementById(target);
+                    const range = document.getElementById(target + 'Range');
+                    
+                    let currentValue = parseFloat(input.value) || 0;
+                    let step = target === 'montant' ? CONFIG.STEP_MONTANT : CONFIG.STEP_DUREE;
+                    let min = target === 'montant' ? CONFIG.MONTANT_MIN : CONFIG.DUREE_MIN;
+                    let max = target === 'montant' ? CONFIG.MONTANT_MAX : CONFIG.DUREE_MAX;
+                    
+                    if (action === 'increase' && currentValue < max) {
+                        currentValue = Math.min(currentValue + step, max);
+                    } else if (action === 'decrease' && currentValue > min) {
+                        currentValue = Math.max(currentValue - step, min);
+                    }
+                    
+                    input.value = currentValue;
+                    range.value = currentValue;
+                    updateCalculations();
+                });
+            });
+        }
+
+        // Navigation mobile
+        function setupMobileNavigation() {
+            function toggleMobileNav() {
+                elements.mobileNav.classList.toggle('active');
+                document.body.style.overflow = elements.mobileNav.classList.contains('active') ? 'hidden' : '';
+            }
+
+            function closeMobileNav() {
+                elements.mobileNav.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            elements.burger.addEventListener('click', toggleMobileNav);
+            elements.closeMobile.addEventListener('click', closeMobileNav);
+
+            // Fermeture sur liens
+            elements.mobileNav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', closeMobileNav);
+            });
+
+            // Fermeture sur Escape
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && elements.mobileNav.classList.contains('active')) {
+                    closeMobileNav();
+                }
+            });
+        }
+
+        // Redirection vers demande avec paramètres
+        function setupDemandeRedirection() {
+            elements.faireDemandeBtn.addEventListener('click', () => {
+                const montant = elements.montant.value;
+                const duree = elements.duree.value;
+                const assurance = elements.assurance.checked;
+                
+                const params = new URLSearchParams({
+                    k: montant,
+                    n: duree,
+                    assurance: assurance ? '1' : '0'
+                });
+                
+                window.location.href = `demande.html?${params.toString()}`;
+            });
+        }
+
+        // Accessibilité clavier pour les ranges
+        function setupKeyboardAccessibility() {
+            document.querySelectorAll('.range-input').forEach(range => {
+                range.addEventListener('keydown', (e) => {
+                    const step = range.id === 'montantRange' ? CONFIG.STEP_MONTANT : CONFIG.STEP_DUREE;
+                    let currentValue = parseFloat(range.value);
+                    
+                    switch(e.key) {
+                        case 'ArrowLeft':
+                        case 'ArrowDown':
+                            e.preventDefault();
+                            range.value = Math.max(currentValue - step, parseFloat(range.min));
+                            break;
+                        case 'ArrowRight':
+                        case 'ArrowUp':
+                            e.preventDefault();
+                            range.value = Math.min(currentValue + step, parseFloat(range.max));
+                            break;
+                    }
+                    
+                    // Synchroniser avec l'input correspondant
+                    const targetInput = document.getElementById(range.id.replace('Range', ''));
+                    targetInput.value = range.value;
+                    updateCalculations();
+                });
+            });
+        }
+
+        // Initialisation
+        function init() {
+            syncInputs();
+            setupControlButtons();
+            setupMobileNavigation();
+            setupDemandeRedirection();
+            setupKeyboardAccessibility();
+            updateCalculations();
+            
+            // Année dynamique dans le footer
+            document.getElementById('year').textContent = new Date().getFullYear();
+        }
+
+        // Lancement
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

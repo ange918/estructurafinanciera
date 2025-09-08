@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ESTRUCTURA FINANCIERA - Votre prêt en ligne, simple et rapide. Simulez votre crédit personnel, auto, travaux en quelques minutes.">
+    <title>ESTRUCTURA FINANCIERA - Prêts en ligne simples et rapides</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --green: #0BA360;
+            --green-dark: #08784A;
+            --ink: #111827;
+            --muted: #6B7280;
+            --line: #E5E7EB;
+            --bg: #F7FAFC;
+            --white: #FFFFFF;
+            --warning: #EAB308;
+            --danger: #DC2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--green);
+            text-decoration: none;
+        }
+
+        .nav {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav a:hover {
+            color: var(--green);
+        }
+
+        .cta-button {
+            background: var(--green);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background: var(--green-dark);
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .burger span {
+            width: 25px;
+            height: 3px;
+            background: var(--ink);
+            transition: 0.3s;
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--white);
+            z-index: 2000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .mobile-nav.active {
+            display: flex;
+        }
+
+        .close-mobile {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--ink);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0;
+            background: var(--white);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--muted);
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .hero-img {
+            width: 100%;
+            border-radius: 16px;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--green);
+            border: 2px solid var(--green);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--green);
+            color: white;
+        }
+
+        /* Avantages Section */
+        .avantages {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+        }
+
+        .avantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .avantage-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .avantage-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+        }
+
+        .avantage-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Offres Section */
+        .offres {
+            padding: 4rem 0;
+            background: var(--white);
+        }
+
+        .offres-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .offre-card {
+            background: var(--bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .offre-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .offre-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .offre-content {
+            padding: 1.5rem;
+        }
+
+        .offre-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .offre-card p {
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Processus Section */
+        .processus {
+            padding: 4rem 0;
+        }
+
+        .processus-timeline {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+        }
+
+        .processus-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .processus-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            right: -50%;
+            width: 100%;
+            height: 3px;
+            background: var(--green);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+
+        .processus-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+        }
+
+        /* Témoignages Section */
+        .temoignages {
+            padding: 4rem 0;
+            background: var(--white);
+        }
+
+        .temoignages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .temoignage-card {
+            background: var(--bg);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .temoignage-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .temoignage-photo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .temoignage-name {
+            font-weight: 600;
+        }
+
+        .temoignage-rating {
+            color: var(--warning);
+        }
+
+        /* Confiance Section */
+        .confiance {
+            padding: 4rem 0;
+        }
+
+        .confiance-content {
+            text-align: center;
+        }
+
+        .partenaires {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .partenaire-logo {
+            height: 60px;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .partenaire-logo:hover {
+            opacity: 1;
+        }
+
+        /* FAQ Section */
+        .faq-condensee {
+            padding: 4rem 0;
+            background: var(--white);
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--line);
+            padding: 1.5rem 0;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            margin-top: 1rem;
+            color: var(--muted);
+            display: none;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--ink);
+            color: white;
+            padding: 3rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: var(--muted);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 30px;
+            height: 30px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav, .header .cta-button {
+                display: none;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .processus-timeline {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .processus-step::after {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero {
+                padding: 2rem 0;
+            }
+
+            .avantages, .offres, .processus, .temoignages, .confiance, .faq-condensee {
+                padding: 2rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo" aria-label="Retour à l'accueil">ESTRUCTURA FINANCIERA</a>
+                
+                <nav>
+                    <ul class="nav">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="simulateur.html">Simulateur</a></li>
+                        <li><a href="demande.html">Faire une demande</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <a href="simulateur.html" class="cta-button" aria-label="Simuler mon prêt">Simuler mon prêt</a>
+                
+                <div class="burger" aria-label="Menu mobile">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="close-mobile" aria-label="Fermer le menu">&times;</div>
+        <a href="index.html">Accueil</a>
+        <a href="simulateur.html">Simulateur</a>
+        <a href="demande.html">Faire une demande</a>
+        <a href="faq.html">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="simulateur.html" class="cta-button">Simuler mon prêt</a>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div>
+                        <h1>Votre prêt en ligne, simple & rapide</h1>
+                        <p>Obtenez une réponse de principe immédiate et finalisez votre demande 100% en ligne. Taux fixe, transparence totale, signature électronique sécurisée.</p>
+                        <div class="hero-buttons">
+                            <a href="simulateur.html" class="cta-button" aria-label="Simuler maintenant">Simuler maintenant</a>
+                            <a href="demande.html" class="btn-secondary" aria-label="Faire ma demande">Faire ma demande</a>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="https://picsum.photos/seed/finanzas/1200/600" alt="Illustration prêt en ligne sécurisé" class="hero-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Avantages Section -->
+        <section class="avantages">
+            <div class="container">
+                <h2 class="section-title">Nos avantages</h2>
+                <div class="avantages-grid">
+                    <div class="avantage-card">
+                        <svg class="avantage-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="var(--green)" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M2 17L12 22L22 17" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 12L12 17L22 12" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <h3>Réponse de principe rapide</h3>
+                        <p>Obtenez une réponse immédiate à votre demande en quelques minutes seulement.</p>
+                    </div>
+                    
+                    <div class="avantage-card">
+                        <svg class="avantage-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" stroke="var(--green)" stroke-width="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21" stroke="var(--green)" stroke-width="2"/>
+                            <line x1="12" y1="17" x2="12" y2="21" stroke="var(--green)" stroke-width="2"/>
+                        </svg>
+                        <h3>Démarche 100% en ligne</h3>
+                        <p>Tout se fait depuis chez vous, de la simulation à la signature de votre contrat.</p>
+                    </div>
+                    
+                    <div class="avantage-card">
+                        <svg class="avantage-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L3 7V13C3 17 6 20.5 12 22C18 20.5 21 17 21 13V7L12 2Z" stroke="var(--green)" stroke-width="2"/>
+                            <path d="M9 12L11 14L15 10" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <h3>Taux fixe et transparence</h3>
+                        <p>Aucune surprise : taux fixe garanti et coût total connu dès la simulation.</p>
+                    </div>
+                    
+                    <div class="avantage-card">
+                        <svg class="avantage-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14.8 2L12 14.8L9.2 2Z" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M8 8H16" stroke="var(--green)" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M6 18H18" stroke="var(--green)" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <h3>Signature électronique sécurisée</h3>
+                        <p>Signez votre contrat en toute sécurité grâce à notre système de signature électronique certifié.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Offres Section -->
+        <section class="offres">
+            <div class="container">
+                <h2 class="section-title">Nos offres de crédit</h2>
+                <div class="offres-grid">
+                    <div class="offre-card">
+                        <img src="https://picsum.photos/seed/offer1/600/400" alt="Prêt personnel" class="offre-img">
+                        <div class="offre-content">
+                            <h3>Prêt personnel</h3>
+                            <p>Financez tous vos projets personnels : vacances, mariage, équipement... De 1 000€ à 75 000€.</p>
+                            <a href="simulateur.html" class="cta-button">Simuler</a>
+                        </div>
+                    </div>
+                    
+                    <div class="offre-card">
+                        <img src="https://picsum.photos/seed/offer2/600/400" alt="Crédit auto" class="offre-img">
+                        <div class="offre-content">
+                            <h3>Crédit auto</h3>
+                            <p>Achetez votre véhicule neuf ou d'occasion avec des conditions préférentielles adaptées.</p>
+                            <a href="simulateur.html" class="cta-button">Simuler</a>
+                        </div>
+                    </div>
+                    
+                    <div class="offre-card">
+                        <img src="https://picsum.photos/seed/offer3/600/400" alt="Crédit travaux" class="offre-img">
+                        <div class="offre-content">
+                            <h3>Crédit travaux</h3>
+                            <p>Rénovez, agrandissez, améliorer votre habitat avec notre crédit travaux sur mesure.</p>
+                            <a href="simulateur.html" class="cta-button">Simuler</a>
+                        </div>
+                    </div>
+                    
+                    <div class="offre-card">
+                        <img src="https://picsum.photos/seed/offer4/600/400" alt="Rachat de crédits" class="offre-img">
+                        <div class="offre-content">
+                            <h3>Rachat de crédits</h3>
+                            <p>Regroupez tous vos crédits en un seul et réduisez vos mensualités.</p>
+                            <a href="simulateur.html" class="cta-button">Simuler</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Processus Section -->
+        <section class="processus">
+            <div class="container">
+                <h2 class="section-title">3 étapes pour obtenir votre prêt</h2>
+                <div class="processus-timeline">
+                    <div class="processus-step">
+                        <div class="step-number">1</div>
+                        <img src="https://picsum.photos/seed/step1/80/80" alt="Étape 1 : Simuler" class="processus-img">
+                        <h3>Simuler</h3>
+                        <p>Utilisez notre simulateur pour connaître votre mensualité et le coût total de votre crédit.</p>
+                    </div>
+                    
+                    <div class="processus-step">
+                        <div class="step-number">2</div>
+                        <img src="https://picsum.photos/seed/step2/80/80" alt="Étape 2 : Remplir" class="processus-img">
+                        <h3>Remplir</h3>
+                        <p>Complétez votre dossier en ligne avec vos informations et pièces justificatives.</p>
+                    </div>
+                    
+                    <div class="processus-step">
+                        <div class="step-number">3</div>
+                        <img src="https://picsum.photos/seed/step3/80/80" alt="Étape 3 : Signer" class="processus-img">
+                        <h3>Signer</h3>
+                        <p>Signez électroniquement votre contrat et recevez vos fonds rapidement.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Témoignages Section -->
+        <section class="temoignages">
+            <div class="container">
+                <h2 class="section-title">Ils nous font confiance</h2>
+                <div class="temoignages-grid">
+                    <div class="temoignage-card">
+                        <div class="temoignage-header">
+                            <img src="https://picsum.photos/seed/user1/120/120" alt="Photo de Marie L." class="temoignage-photo">
+                            <div>
+                                <div class="temoignage-name">Marie L.</div>
+                                <div class="temoignage-rating">★★★★★</div>
+                            </div>
+                        </div>
+                        <p>"Processus très simple et rapide. J'ai obtenu mon prêt travaux en 48h pour rénover ma cuisine. Je recommande !"</p>
+                    </div>
+                    
+                    <div class="temoignage-card">
+                        <div class="temoignage-header">
+                            <img src="https://picsum.photos/seed/user2/120/120" alt="Photo de Pierre M." class="temoignage-photo">
+                            <div>
+                                <div class="temoignage-name">Pierre M.</div>
+                                <div class="temoignage-rating">★★★★☆</div>
+                            </div>
+                        </div>
+                        <p>"Excellent service client et transparence totale sur les coûts. Le simulateur est très précis."</p>
+                    </div>
+                    
+                    <div class="temoignage-card">
+                        <div class="temoignage-header">
+                            <img src="https://picsum.photos/seed/user3/120/120" alt="Photo de Sophie D." class="temoignage-photo">
+                            <div>
+                                <div class="temoignage-name">Sophie D.</div>
+                                <div class="temoignage-rating">★★★★★</div>
+                            </div>
+                        </div>
+                        <p>"Démarches 100% dématérialisées, c'est parfait ! Plus besoin de se déplacer en agence."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Confiance Section -->
+        <section class="confiance">
+            <div class="container">
+                <div class="confiance-content">
+                    <h2 class="section-title">Nos partenaires de confiance</h2>
+                    <div class="partenaires">
+                        <img src="https://picsum.photos/seed/logo1/120/60" alt="Logo partenaire 1" class="partenaire-logo">
+                        <img src="https://picsum.photos/seed/logo2/120/60" alt="Logo partenaire 2" class="partenaire-logo">
+                        <img src="https://picsum.photos/seed/logo3/120/60" alt="Logo partenaire 3" class="partenaire-logo">
+                        <img src="https://picsum.photos/seed/logo4/120/60" alt="Logo partenaire 4" class="partenaire-logo">
+                    </div>
+                    <p style="color: var(--muted); max-width: 600px; margin: 0 auto;">
+                        Données chiffrées et sécurisées • Conformité RGPD • Vérification d'identité certifiée • 
+                        Hébergement en France • Chiffrement SSL 256 bits
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Condensée -->
+        <section class="faq-condensee">
+            <div class="container">
+                <h2 class="section-title">Questions fréquentes</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                            <span>Qui peut demander un prêt ?</span>
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            Toute personne majeure résidant en France, disposant de revenus réguliers et n'étant pas inscrite au FICP peut faire une demande de prêt.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                            <span>Quels documents sont requis ?</span>
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            Pièce d'identité, justificatifs de revenus (bulletins de salaire, avis d'imposition), RIB et éventuellement justificatifs de charges.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                            <span>Qu'est-ce que le TAEG ?</span>
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            Le TAEG (Taux Annuel Effectif Global) inclut le taux d'intérêt et tous les frais liés au crédit. C'est le coût réel de votre emprunt.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question" tabindex="0" role="button" aria-expanded="false">
+                            <span>Puis-je rembourser par anticipation ?</span>
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            Oui, vous pouvez rembourser partiellement ou totalement votre crédit par anticipation, avec des conditions avantageuses selon votre contrat.
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="faq.html" class="btn-secondary">Voir toutes les questions</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ESTRUCTURA FINANCIERA</h4>
+                    <p style="color: var(--muted);">Votre partenaire de confiance pour tous vos projets de financement.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <a href="index.html">Accueil</a>
+                    <a href="simulateur.html">Simulateur</a>
+                    <a href="demande.html">Faire une demande</a>
+                    <a href="faq.html">FAQ</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <a href="mailto:contact@estructura-financiera.fr">contact@estructura-financiera.fr</a>
+                    <a href="tel:+33123456789">01 23 45 67 89</a>
+                    <p style="color: var(--muted); margin-top: 1rem;">Du lundi au vendredi<br>9h - 18h</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Suivez-nous</h4>
+                    <div class="social-icons">
+                        <img src="https://picsum.photos/seed/facebook/30/30" alt="Facebook" class="social-icon">
+                        <img src="https://picsum.photos/seed/twitter/30/30" alt="Twitter" class="social-icon">
+                        <img src="https://picsum.photos/seed/linkedin/30/30" alt="LinkedIn" class="social-icon">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="year"></span> ESTRUCTURA FINANCIERA - Tous droits réservés.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                    Informations indicatives. Sous réserve d'étude et d'acceptation. Aucun frais à l'avance.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile navigation
+        const burger = document.querySelector('.burger');
+        const mobileNav = document.getElementById('mobileNav');
+        const closeMobile = document.querySelector('.close-mobile');
+        const mobileLinks = mobileNav.querySelectorAll('a');
+
+        function toggleMobileNav() {
+            mobileNav.classList.toggle('active');
+            document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+        }
+
+        function closeMobileNav() {
+            mobileNav.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        burger.addEventListener('click', toggleMobileNav);
+        closeMobile.addEventListener('click', closeMobileNav);
+
+        // Close mobile nav when clicking on links
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', closeMobileNav);
+        });
+
+        // Close mobile nav on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileNav.classList.contains('active')) {
+                closeMobileNav();
+            }
+        });
+
+        // FAQ toggle
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const isOpen = answer.classList.contains('active');
+                
+                // Close all other answers
+                document.querySelectorAll('.faq-answer').forEach(ans => {
+                    ans.classList.remove('active');
+                });
+                document.querySelectorAll('.faq-question span:last-child').forEach(icon => {
+                    icon.textContent = '+';
+                });
+                document.querySelectorAll('.faq-question').forEach(q => {
+                    q.setAttribute('aria-expanded', 'false');
+                });
+                
+                // Toggle current answer
+                if (!isOpen) {
+                    answer.classList.add('active');
+                    question.querySelector('span:last-child').textContent = '-';
+                    question.setAttribute('aria-expanded', 'true');
+                }
+            });
+
+            // Keyboard navigation for FAQ
+            question.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    question.click();
+                }
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Dynamic year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
