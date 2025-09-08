@@ -102,13 +102,35 @@
             flex-direction: column;
             cursor: pointer;
             gap: 4px;
+            padding: 8px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .burger:hover {
+            background: rgba(11, 163, 96, 0.1);
         }
 
         .burger span {
             width: 25px;
             height: 3px;
             background: var(--ink);
-            transition: 0.3s;
+            transition: all 0.3s ease;
+            transform-origin: center;
+            border-radius: 2px;
+        }
+
+        .burger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .burger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
         }
 
         /* Mobile Navigation */
@@ -868,11 +890,13 @@
 
         function toggleMobileNav() {
             mobileNav.classList.toggle('active');
+            burger.classList.toggle('active');
             document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
         }
 
         function closeMobileNav() {
             mobileNav.classList.remove('active');
+            burger.classList.remove('active');
             document.body.style.overflow = '';
         }
 

@@ -105,13 +105,35 @@
             flex-direction: column;
             cursor: pointer;
             gap: 4px;
+            padding: 8px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .burger:hover {
+            background: rgba(11, 163, 96, 0.1);
         }
 
         .burger span {
             width: 25px;
             height: 3px;
             background: var(--ink);
-            transition: 0.3s;
+            transition: all 0.3s ease;
+            transform-origin: center;
+            border-radius: 2px;
+        }
+
+        .burger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .burger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
         }
 
         /* Mobile Navigation */
@@ -493,6 +515,21 @@
             color: var(--ink);
         }
 
+        /* Send Options */
+        .send-option:hover {
+            border-color: var(--green);
+            background: rgba(11, 163, 96, 0.05);
+        }
+
+        .send-option input[type="radio"]:checked + div {
+            color: var(--green);
+        }
+
+        .send-option:has(input[type="radio"]:checked) {
+            border-color: var(--green);
+            background: rgba(11, 163, 96, 0.1);
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .nav, .header .cta-button {
@@ -811,6 +848,30 @@
                                 <!-- Contenu généré dynamiquement -->
                             </div>
 
+                            <!-- Mode d'envoi -->
+                            <div style="background: var(--bg); padding: 1.5rem; border-radius: 8px; margin: 2rem 0;">
+                                <h4 style="color: var(--green); margin-bottom: 1rem;">Comment souhaitez-vous recevoir votre dossier ?</h4>
+                                <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; flex: 1; padding: 1rem; border: 2px solid var(--line); border-radius: 8px; transition: all 0.3s;" class="send-option">
+                                        <input type="radio" name="sendMethod" value="email" checked style="accent-color: var(--green);">
+                                        <div>
+                                            <span style="font-size: 1.5rem;">📧</span>
+                                            <div><strong>Par Email</strong></div>
+                                            <div style="font-size: 0.9rem; color: var(--muted);">Envoi instantané et sécurisé</div>
+                                        </div>
+                                    </label>
+                                    
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; flex: 1; padding: 1rem; border: 2px solid var(--line); border-radius: 8px; transition: all 0.3s;" class="send-option">
+                                        <input type="radio" name="sendMethod" value="whatsapp" style="accent-color: var(--green);">
+                                        <div>
+                                            <span style="font-size: 1.5rem;">📱</span>
+                                            <div><strong>Par WhatsApp</strong></div>
+                                            <div style="font-size: 0.9rem; color: var(--muted);">Pratique et rapide</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
                             <div style="background: var(--bg); padding: 1.5rem; border-radius: 8px; margin: 2rem 0;">
                                 <label style="display: flex; align-items: flex-start; gap: 0.75rem; cursor: pointer;">
                                     <input type="checkbox" id="consentementRGPD" name="consentementRGPD" required style="margin-top: 0.25rem;">
@@ -843,10 +904,11 @@
             <div class="dossier-number">
                 Numéro de dossier : <span id="numeroDossier"></span>
             </div>
-            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem;">
-                Vous recevrez une réponse de principe sous 24h par email. 
+            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                Vous recevrez une réponse de principe sous 24h <span id="sendMethodText">par email</span>. 
                 Conservez précieusement votre numéro de dossier.
             </p>
+            <div id="contactInfo" style="background: var(--bg); padding: 1rem; border-radius: 8px; margin-bottom: 2rem; font-size: 0.9rem;"></div>
             <button class="cta-button" onclick="window.location.href='index.html'">Retour à l'accueil</button>
         </div>
     </div>
@@ -1227,9 +1289,46 @@
 
         // Soumission du formulaire
         function submitForm() {
+            // Récupération des données du formulaire
+            const formData = new FormData(elements.form);
+            const sendMethod = formData.get('sendMethod');
+            const email = formData.get('email');
+            const telephone = formData.get('telephone');
+            
             // Simulation de l'envoi
             const numeroDossier = generateDossierNumber();
             elements.numeroDossier.textContent = numeroDossier;
+            
+            // Mise à jour des informations de contact selon la méthode choisie
+            const sendMethodText = document.getElementById('sendMethodText');
+            const contactInfo = document.getElementById('contactInfo');
+            
+            if (sendMethod === 'whatsapp') {
+                sendMethodText.textContent = 'par WhatsApp';
+                contactInfo.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                        <span>📱</span>
+                        <strong>Votre dossier sera envoyé sur WhatsApp</strong>
+                    </div>
+                    <div>Numéro : ${telephone}</div>
+                    <div style="color: var(--muted); font-size: 0.8rem; margin-top: 0.5rem;">
+                        Vous recevrez un message avec tous les détails de votre demande
+                    </div>
+                `;
+            } else {
+                sendMethodText.textContent = 'par email';
+                contactInfo.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                        <span>📧</span>
+                        <strong>Votre dossier sera envoyé par email</strong>
+                    </div>
+                    <div>Adresse : ${email}</div>
+                    <div style="color: var(--muted); font-size: 0.8rem; margin-top: 0.5rem;">
+                        Vérifiez vos spams si vous ne recevez pas notre message
+                    </div>
+                `;
+            }
+            
             elements.successModal.classList.add('active');
             document.body.style.overflow = 'hidden';
 
@@ -1241,11 +1340,13 @@
         function setupMobileNavigation() {
             function toggleMobileNav() {
                 elements.mobileNav.classList.toggle('active');
+                elements.burger.classList.toggle('active');
                 document.body.style.overflow = elements.mobileNav.classList.contains('active') ? 'hidden' : '';
             }
 
             function closeMobileNav() {
                 elements.mobileNav.classList.remove('active');
+                elements.burger.classList.remove('active');
                 document.body.style.overflow = '';
             }
 
