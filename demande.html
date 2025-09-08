@@ -1394,50 +1394,59 @@
             const contactInfo = document.getElementById('contactInfo');
             
             if (sendMethod === 'whatsapp') {
-                // Envoi via WhatsApp
-                try {
-                    elements.nextBtn.disabled = true;
-                    elements.nextBtn.textContent = '📤 Envoi en cours...';
-                    
-                    const response = await fetch('http://localhost:3000/send-demande', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify(demandeData)
-                    });
-                    
-                    const result = await response.json();
-                    
-                    if (response.ok && result.success) {
-                        sendMethodText.textContent = 'par WhatsApp';
-                        contactInfo.innerHTML = `
-                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
-                                <span>✅</span>
-                                <strong>Dossier envoyé avec succès sur WhatsApp</strong>
-                            </div>
-                            <div>Numéro : ${telephone}</div>
-                            <div style="color: var(--green); font-size: 0.8rem; margin-top: 0.5rem;">
-                                Votre demande complète a été transmise et vous recevrez une réponse sous 24h
-                            </div>
-                        `;
-                    } else {
-                        throw new Error(result.message || 'Erreur lors de l\'envoi');
-                    }
-                    
-                } catch (error) {
-                    console.error('Erreur envoi WhatsApp:', error);
-                    contactInfo.innerHTML = `
-                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
-                            <span>⚠️</span>
-                            <strong>Envoi WhatsApp temporairement indisponible</strong>
-                        </div>
-                        <div style="color: var(--muted); font-size: 0.8rem;">
-                            Votre demande a été enregistrée avec le numéro ${numeroDossier}. 
-                            Nous vous contacterons directement.
-                        </div>
-                    `;
-                }
+                // Créer le message WhatsApp avec les données de la demande
+                const message = `🏦 *DEMANDE DE CRÉDIT - ESTRUCTURA FINANCIERA*
+📅 Dossier N° : ${numeroDossier}
+
+👤 *INFORMATIONS PERSONNELLES :*
+• Nom : ${demandeData.prenom} ${demandeData.nom}
+• Email : ${demandeData.email}
+• Téléphone : ${demandeData.telephone}
+• Date de naissance : ${demandeData.date_naissance}
+
+🏠 *ADRESSE :*
+• ${demandeData.adresse}
+• ${demandeData.ville} ${demandeData.code_postal}
+
+💼 *SITUATION PROFESSIONNELLE :*
+• Profession : ${demandeData.profession}
+• Employeur : ${demandeData.employeur}
+• Revenus mensuels : ${demandeData.revenus}€
+• Type de contrat : ${demandeData.type_contrat}
+
+💰 *DEMANDE DE CRÉDIT :*
+• Montant souhaité : ${demandeData.montant}€
+• Durée : ${demandeData.duree} mois
+• Finalité : ${demandeData.finalite}
+• Usage : ${demandeData.usage_credit}
+
+📄 *DOCUMENTS :*
+Pièces justificatives à fournir selon demande
+
+---
+Demande réalisée sur estructura-financiera.fr
+Merci de traiter ce dossier.`;
+
+                // Encoder le message et créer l'URL WhatsApp
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappNumber = '22944711450';
+                const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+                
+                // Ouvrir WhatsApp
+                window.open(whatsappUrl, '_blank');
+                
+                sendMethodText.textContent = 'par WhatsApp';
+                contactInfo.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                        <span>📱</span>
+                        <strong>Votre demande va être envoyée via WhatsApp</strong>
+                    </div>
+                    <div>Numéro destinataire : +229 44 71 14 50</div>
+                    <div style="color: var(--green); font-size: 0.8rem; margin-top: 0.5rem;">
+                        Une nouvelle fenêtre WhatsApp s'est ouverte avec votre demande pré-remplie. 
+                        Cliquez sur "Envoyer" pour finaliser l'envoi.
+                    </div>
+                `;
                 
             } else {
                 sendMethodText.textContent = 'par email';

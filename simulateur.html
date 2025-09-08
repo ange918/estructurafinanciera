@@ -1033,18 +1033,7 @@
         }
 
         // Fonction d'envoi WhatsApp
-        async function envoyerSimulationWhatsApp() {
-            // Vérifier que tous les champs sont remplis
-            const nomClient = elements.clientNom.value.trim();
-            const telephone = elements.clientTelephone.value.trim();
-            const email = elements.clientEmail.value.trim();
-            const projet = elements.projetType.value;
-            
-            if (!nomClient || !telephone || !email || !projet) {
-                alert('⚠️ Veuillez remplir tous les champs pour recevoir votre simulation par WhatsApp');
-                return;
-            }
-            
+        function envoyerSimulationWhatsApp() {
             // Vérifier qu'une simulation est disponible
             const montant = parseFloat(elements.montant.value) || 0;
             const duree = parseFloat(elements.duree.value) || 0;
@@ -1054,60 +1043,42 @@
                 return;
             }
             
-            // Préparer les données
-            const simulationData = {
-                nom: nomClient,
-                telephone: telephone,
-                email: email,
-                projet: projet,
-                montant: montant,
-                duree: duree,
-                mensualite: elements.mensualite.textContent,
-                taeg: elements.taeg.textContent,
-                cout_total: elements.coutCredit.textContent,
-                montant_total: elements.montantTotal.textContent,
-                assurance: elements.assurance.checked ? 'Oui' : 'Non'
-            };
+            // Récupérer les données de la simulation
+            const mensualite = elements.mensualite.textContent;
+            const taeg = elements.taeg.textContent;
+            const coutTotal = elements.coutCredit.textContent;
+            const montantTotal = elements.montantTotal.textContent;
+            const assurance = elements.assurance.checked ? 'Oui' : 'Non';
             
-            // Désactiver le bouton pendant l'envoi
-            const btn = elements.envoyerWhatsAppBtn;
-            const originalText = btn.textContent;
-            btn.disabled = true;
-            btn.textContent = '📤 Envoi en cours...';
-            btn.style.opacity = '0.7';
+            // Créer le message WhatsApp
+            const message = `🏦 *SIMULATION DE CRÉDIT - ESTRUCTURA FINANCIERA*
+
+💰 *DÉTAILS DE VOTRE SIMULATION :*
+• Montant souhaité : ${montant.toLocaleString('fr-FR')}€
+• Durée : ${duree} mois
+• Mensualité : ${mensualite}
+• TAEG : ${taeg}
+• Coût total du crédit : ${coutTotal}
+• Montant total à rembourser : ${montantTotal}
+• Assurance : ${assurance}
+
+📞 Souhaitez-vous continuer avec cette simulation ? 
+Nous pouvons vous accompagner dans votre demande de crédit.
+
+---
+Simulation réalisée sur estructura-financiera.fr`;
+
+            // Encoder le message pour l'URL
+            const encodedMessage = encodeURIComponent(message);
             
-            try {
-                const response = await fetch('http://localhost:3000/send-simulation', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify(simulationData)
-                });
-                
-                const result = await response.json();
-                
-                if (response.ok && result.success) {
-                    btn.textContent = '✅ Envoyé avec succès!';
-                    btn.style.background = 'var(--green)';
-                    alert('✅ Votre simulation a été envoyée avec succès sur WhatsApp!\n\nVous recevrez les détails de votre simulation dans quelques instants.');
-                } else {
-                    throw new Error(result.message || 'Erreur lors de l\'envoi');
-                }
-                
-            } catch (error) {
-                console.error('Erreur:', error);
-                btn.textContent = '❌ Erreur d\'envoi';
-                btn.style.background = 'var(--danger)';
-                alert('❌ Erreur lors de l\'envoi de la simulation.\n\nVeuillez réessayer dans quelques instants ou contacter notre équipe.');
-            } finally {
-                setTimeout(() => {
-                    btn.disabled = false;
-                    btn.textContent = originalText;
-                    btn.style.opacity = '1';
-                    btn.style.background = 'var(--green)';
-                }, 3000);
-            }
+            // Numéro WhatsApp (format international)
+            const whatsappNumber = '22944711450';
+            
+            // Créer l'URL WhatsApp
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            
+            // Ouvrir WhatsApp
+            window.open(whatsappUrl, '_blank');
         }
 
         // Initialisation
