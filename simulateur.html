@@ -1055,20 +1055,41 @@
             const montantTotal = elements.montantTotal.textContent;
             const assurance = elements.assurance.checked ? 'Oui' : 'Non';
             
-            // Créer le message WhatsApp
-            const message = `🏦 *SIMULATION DE CRÉDIT - ESTRUCTURA FINANCIERA*
+            // Récupérer les informations du client si disponibles
+            const nomClient = elements.clientNom.value.trim();
+            const telephone = elements.clientTelephone.value.trim();
+            const email = elements.clientEmail.value.trim();
+            const projet = elements.projetType.value;
+            
+            // Créer le message WhatsApp avec toutes les informations
+            let message = `🏦 *SIMULATION DE CRÉDIT - ESTRUCTURA FINANCIERA*
+📅 ${new Date().toLocaleDateString('fr-FR')} à ${new Date().toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})}
 
-💰 *DÉTAILS DE VOTRE SIMULATION :*
+💰 *DÉTAILS DE LA SIMULATION :*
 • Montant souhaité : ${montant.toLocaleString('fr-FR')}€
 • Durée : ${duree} mois
 • Mensualité : ${mensualite}
 • TAEG : ${taeg}
 • Coût total du crédit : ${coutTotal}
 • Montant total à rembourser : ${montantTotal}
-• Assurance : ${assurance}
+• Assurance emprunteur : ${assurance}`;
 
-📞 Souhaitez-vous continuer avec cette simulation ? 
-Nous pouvons vous accompagner dans votre demande de crédit.
+            // Ajouter les informations client si remplies
+            if (nomClient || telephone || email || projet) {
+                message += `
+
+👤 *INFORMATIONS CLIENT :*`;
+                if (nomClient) message += `\n• Nom : ${nomClient}`;
+                if (telephone) message += `\n• Téléphone : ${telephone}`;
+                if (email) message += `\n• Email : ${email}`;
+                if (projet) message += `\n• Type de projet : ${projet}`;
+            }
+
+            message += `
+
+📞 *PROCHAINES ÉTAPES :*
+Souhaitez-vous continuer avec cette simulation ? 
+Nous pouvons vous accompagner dans votre demande de crédit et vous proposer les meilleures conditions.
 
 ---
 Simulation réalisée sur estructura-financiera.fr`;

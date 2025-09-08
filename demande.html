@@ -1376,22 +1376,17 @@
                 telephone: telephone,
                 date_naissance: formData.get('dateNaissance'),
                 adresse: formData.get('adresse'),
-                ville: formData.get('ville'),
-                code_postal: formData.get('codePostal'),
-                profession: formData.get('profession'),
-                employeur: formData.get('employeur'),
                 revenus: formData.get('salaireNet'),
                 autres_revenus: formData.get('autresRevenus'),
                 charges_logement: formData.get('chargesLogement'),
                 autres_credits: formData.get('autresCredits'),
                 personnes_charge: formData.get('personnesCharge'),
-                type_contrat: formData.get('typeContrat'),
                 montant: formData.get('montantDemande'),
                 duree: formData.get('dureeDemande'),
                 finalite: formData.get('typeCredit'),
                 usage_credit: formData.get('usageCredit'),
                 send_method: sendMethod,
-                documents_info: "Pièces d'identité et justificatifs inclus dans le dossier"
+                documents_info: "Pièces d'identité et justificatifs de revenus inclus dans le dossier"
             };
             
             // Mise à jour des informations de contact selon la méthode choisie
@@ -1399,38 +1394,48 @@
             const contactInfo = document.getElementById('contactInfo');
             
             if (sendMethod === 'whatsapp') {
-                // Créer le message WhatsApp avec les données de la demande
-                const message = `🏦 *DEMANDE DE CRÉDIT - ESTRUCTURA FINANCIERA*
-📅 Dossier N° : ${numeroDossier}
+                // Créer le message WhatsApp COMPLET avec toutes les données de la demande
+                const message = `🏦 *DEMANDE DE CRÉDIT COMPLÈTE - ESTRUCTURA FINANCIERA*
+📅 ${new Date().toLocaleDateString('fr-FR')} à ${new Date().toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})}
+📋 Dossier N° : ${numeroDossier}
 
 👤 *INFORMATIONS PERSONNELLES :*
-• Nom : ${demandeData.prenom} ${demandeData.nom}
+• Nom complet : ${demandeData.prenom} ${demandeData.nom}
+• Date de naissance : ${demandeData.date_naissance || 'Non renseignée'}
 • Email : ${demandeData.email}
 • Téléphone : ${demandeData.telephone}
-• Date de naissance : ${demandeData.date_naissance}
 
-🏠 *ADRESSE :*
-• ${demandeData.adresse}
-• ${demandeData.ville} ${demandeData.code_postal}
+🏠 *ADRESSE COMPLÈTE :*
+• ${demandeData.adresse || 'Non renseignée'}
 
-💼 *SITUATION PROFESSIONNELLE :*
-• Profession : ${demandeData.profession}
-• Employeur : ${demandeData.employeur}
-• Revenus mensuels : ${demandeData.revenus}€
-• Type de contrat : ${demandeData.type_contrat}
+💼 *SITUATION FINANCIÈRE DÉTAILLÉE :*
+• Revenus mensuels nets : ${demandeData.revenus || 'Non renseigné'}€
+• Autres revenus : ${demandeData.autres_revenus || '0'}€
+• Charges logement : ${demandeData.charges_logement || '0'}€
+• Autres crédits en cours : ${demandeData.autres_credits || '0'}€
+• Personnes à charge : ${demandeData.personnes_charge || '0'}
 
-💰 *DEMANDE DE CRÉDIT :*
-• Montant souhaité : ${demandeData.montant}€
-• Durée : ${demandeData.duree} mois
-• Finalité : ${demandeData.finalite}
-• Usage : ${demandeData.usage_credit}
+💰 *DEMANDE DE CRÉDIT DÉTAILLÉE :*
+• Montant souhaité : ${demandeData.montant || 'Non renseigné'}€
+• Durée souhaitée : ${demandeData.duree || 'Non renseignée'} mois
+• Type de crédit : ${demandeData.finalite || 'Non renseigné'}
+• Usage spécifique : ${demandeData.usage_credit || 'Non renseigné'}
 
-📄 *DOCUMENTS :*
-Pièces justificatives à fournir selon demande
+📊 *CAPACITÉ FINANCIÈRE :*
+• Revenus totaux : ${(parseInt(demandeData.revenus || 0) + parseInt(demandeData.autres_revenus || 0))}€
+• Charges totales : ${(parseInt(demandeData.charges_logement || 0) + parseInt(demandeData.autres_credits || 0))}€
+• Reste à vivre estimé : ${(parseInt(demandeData.revenus || 0) + parseInt(demandeData.autres_revenus || 0)) - (parseInt(demandeData.charges_logement || 0) + parseInt(demandeData.autres_credits || 0))}€
+
+📄 *DOCUMENTS & MÉTHODE D'ENVOI :*
+• Méthode choisie : ${demandeData.send_method === 'whatsapp' ? 'WhatsApp' : 'Email'}
+• Documents : ${demandeData.documents_info}
+
+🔔 *ACTION REQUISE :*
+Demande complète de crédit reçue. Merci de traiter ce dossier en priorité et de contacter le client pour les prochaines étapes.
 
 ---
-Demande réalisée sur estructura-financiera.fr
-Merci de traiter ce dossier.`;
+Demande réalisée via estructura-financiera.fr
+Dossier à traiter en urgence`;
 
                 // Encoder le message et créer l'URL WhatsApp
                 const encodedMessage = encodeURIComponent(message);
