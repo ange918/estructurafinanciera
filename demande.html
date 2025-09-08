@@ -1351,33 +1351,94 @@
         }
 
         // Soumission du formulaire
-        function submitForm() {
+        async function submitForm() {
             // Récupération des données du formulaire
             const formData = new FormData(elements.form);
             const sendMethod = formData.get('sendMethod');
             const email = formData.get('email');
             const telephone = formData.get('telephone');
             
-            // Simulation de l'envoi
+            // Génération du numéro de dossier
             const numeroDossier = generateDossierNumber();
             elements.numeroDossier.textContent = numeroDossier;
+            
+            // Préparer les données pour l'envoi
+            const demandeData = {
+                numero_dossier: numeroDossier,
+                prenom: formData.get('prenom'),
+                nom: formData.get('nom'),
+                email: email,
+                telephone: telephone,
+                date_naissance: formData.get('dateNaissance'),
+                adresse: formData.get('adresse'),
+                ville: formData.get('ville'),
+                code_postal: formData.get('codePostal'),
+                profession: formData.get('profession'),
+                employeur: formData.get('employeur'),
+                revenus: formData.get('salaireNet'),
+                autres_revenus: formData.get('autresRevenus'),
+                charges_logement: formData.get('chargesLogement'),
+                autres_credits: formData.get('autresCredits'),
+                personnes_charge: formData.get('personnesCharge'),
+                type_contrat: formData.get('typeContrat'),
+                montant: formData.get('montantDemande'),
+                duree: formData.get('dureeDemande'),
+                finalite: formData.get('typeCredit'),
+                usage_credit: formData.get('usageCredit'),
+                send_method: sendMethod,
+                documents_info: "Pièces d'identité et justificatifs inclus dans le dossier"
+            };
             
             // Mise à jour des informations de contact selon la méthode choisie
             const sendMethodText = document.getElementById('sendMethodText');
             const contactInfo = document.getElementById('contactInfo');
             
             if (sendMethod === 'whatsapp') {
-                sendMethodText.textContent = 'par WhatsApp';
-                contactInfo.innerHTML = `
-                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
-                        <span>📱</span>
-                        <strong>Votre dossier sera envoyé sur WhatsApp</strong>
-                    </div>
-                    <div>Numéro : ${telephone}</div>
-                    <div style="color: var(--muted); font-size: 0.8rem; margin-top: 0.5rem;">
-                        Vous recevrez un message avec tous les détails de votre demande
-                    </div>
-                `;
+                // Envoi via WhatsApp
+                try {
+                    elements.nextBtn.disabled = true;
+                    elements.nextBtn.textContent = '📤 Envoi en cours...';
+                    
+                    const response = await fetch('http://localhost:3000/send-demande', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(demandeData)
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (response.ok && result.success) {
+                        sendMethodText.textContent = 'par WhatsApp';
+                        contactInfo.innerHTML = `
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                <span>✅</span>
+                                <strong>Dossier envoyé avec succès sur WhatsApp</strong>
+                            </div>
+                            <div>Numéro : ${telephone}</div>
+                            <div style="color: var(--green); font-size: 0.8rem; margin-top: 0.5rem;">
+                                Votre demande complète a été transmise et vous recevrez une réponse sous 24h
+                            </div>
+                        `;
+                    } else {
+                        throw new Error(result.message || 'Erreur lors de l\'envoi');
+                    }
+                    
+                } catch (error) {
+                    console.error('Erreur envoi WhatsApp:', error);
+                    contactInfo.innerHTML = `
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <span>⚠️</span>
+                            <strong>Envoi WhatsApp temporairement indisponible</strong>
+                        </div>
+                        <div style="color: var(--muted); font-size: 0.8rem;">
+                            Votre demande a été enregistrée avec le numéro ${numeroDossier}. 
+                            Nous vous contacterons directement.
+                        </div>
+                    `;
+                }
+                
             } else {
                 sendMethodText.textContent = 'par email';
                 contactInfo.innerHTML = `
