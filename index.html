@@ -11,6 +11,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     
+    <!-- Boxicons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
     <style>
         :root {
             --green: #0BA360;
@@ -595,8 +598,13 @@
         }
 
         .social-icon {
-            width: 30px;
-            height: 30px;
+            font-size: 1.5rem;
+            color: var(--muted);
+            transition: color 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            color: var(--green);
         }
 
         /* Desktop & Tablet - Navigation visible */
@@ -1022,9 +1030,10 @@
                 <div class="footer-section">
                     <h4>Suivez-nous</h4>
                     <div class="social-icons">
-                        <img src="https://picsum.photos/seed/facebook/30/30" alt="Facebook" class="social-icon">
-                        <img src="https://picsum.photos/seed/twitter/30/30" alt="Twitter" class="social-icon">
-                        <img src="https://picsum.photos/seed/linkedin/30/30" alt="LinkedIn" class="social-icon">
+                        <a href="#" class="social-icon" aria-label="Facebook"><i class='bx bxl-facebook'></i></a>
+                        <a href="#" class="social-icon" aria-label="Twitter"><i class='bx bxl-twitter'></i></a>
+                        <a href="#" class="social-icon" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+                        <a href="#" class="social-icon" aria-label="Instagram"><i class='bx bxl-instagram'></i></a>
                     </div>
                 </div>
             </div>
