@@ -468,7 +468,52 @@
             color: var(--muted);
         }
 
-        /* Responsive */
+        /* Desktop & Tablet - Navigation visible */
+        @media (min-width: 769px) {
+            .burger {
+                display: none !important;
+            }
+            
+            .nav, .header .cta-button {
+                display: flex;
+            }
+            
+            /* Desktop optimizations */
+            .simulateur-container {
+                max-width: 1200px;
+                gap: 4rem;
+            }
+            
+            .simulateur-form, .simulateur-results {
+                padding: 3rem;
+            }
+        }
+        
+        /* Tablet adjustments */
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .nav {
+                gap: 1.5rem;
+            }
+            
+            .nav a {
+                font-size: 0.9rem;
+            }
+            
+            .cta-button {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+            
+            .simulateur-header h1 {
+                font-size: 2rem;
+            }
+            
+            .simulateur-container {
+                gap: 2rem;
+            }
+        }
+
+        /* Mobile - Show burger menu */
         @media (max-width: 768px) {
             .nav, .header .cta-button {
                 display: none;

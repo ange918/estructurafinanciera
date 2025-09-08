@@ -530,7 +530,52 @@
             background: rgba(11, 163, 96, 0.1);
         }
 
-        /* Responsive */
+        /* Desktop & Tablet - Navigation visible */
+        @media (min-width: 769px) {
+            .burger {
+                display: none !important;
+            }
+            
+            .nav, .header .cta-button {
+                display: flex;
+            }
+        }
+        
+        /* Tablet adjustments */
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .nav {
+                gap: 1.5rem;
+            }
+            
+            .nav a {
+                font-size: 0.9rem;
+            }
+            
+            .cta-button {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+            
+            .stepper {
+                margin-bottom: 2rem;
+            }
+            
+            .step {
+                max-width: 150px;
+            }
+            
+            .form-container {
+                margin: 0 1rem;
+            }
+            
+            .send-option {
+                flex-direction: column;
+                text-align: center;
+                padding: 0.8rem;
+            }
+        }
+
+        /* Mobile - Show burger menu */
         @media (max-width: 768px) {
             .nav, .header .cta-button {
                 display: none;

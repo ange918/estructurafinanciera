@@ -463,7 +463,52 @@
             color: var(--muted);
         }
 
-        /* Responsive */
+        /* Desktop & Tablet - Navigation visible */
+        @media (min-width: 769px) {
+            .burger {
+                display: none !important;
+            }
+            
+            .nav, .header .cta-button {
+                display: flex;
+            }
+            
+            /* Desktop optimizations */
+            .faq-container {
+                max-width: 1200px;
+                gap: 4rem;
+            }
+            
+            .faq-main {
+                min-height: 600px;
+            }
+        }
+        
+        /* Tablet adjustments */
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .nav {
+                gap: 1.5rem;
+            }
+            
+            .nav a {
+                font-size: 0.9rem;
+            }
+            
+            .cta-button {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+            
+            .faq-header h1 {
+                font-size: 2rem;
+            }
+            
+            .faq-container {
+                gap: 2rem;
+            }
+        }
+
+        /* Mobile - Show burger menu */
         @media (max-width: 768px) {
             .nav, .header .cta-button {
                 display: none;
